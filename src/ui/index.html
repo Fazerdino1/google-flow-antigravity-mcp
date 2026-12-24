@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google Flow Images</title>
+    <style>/*__INLINE_CSS__*/</style>
+  </head>
+  <body>
+    <div id="root">
+      <header class="header">
+        <div class="brand">
+          <span class="dot" id="status-dot"></span>
+          <h1>Google Flow Images</h1>
+          <span class="version-pill">v2.5.0</span>
+        </div>
+        <div class="header-actions">
+          <button id="header-account-btn" type="button" class="badge badge-btn hidden" title="Compte Google actif" aria-label="Changer de compte Google"></button>
+          <button id="header-quota-btn" type="button" class="badge badge-btn hidden" title="Voir les quotas par modèle" aria-label="Voir les quotas par modèle">
+            <span id="header-quota-ring"></span>
+            <span id="header-quota-text">NB3 —</span>
+          </button>
+          <span id="credits-badge" class="badge">Crédits : —</span>
+          <button id="btn-refresh" type="button" class="btn btn-ghost" title="Rafraîchir (R)" aria-label="Rafraîchir">↻</button>
+        </div>
+      </header>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="gallery" role="tab" aria-selected="true">Galerie</button>
+        <button class="tab" data-tab="generate" role="tab" aria-selected="false">Générer</button>
+        <button class="tab" data-tab="presets" role="tab" aria-selected="false">Presets</button>
+        <button class="tab" data-tab="rules" role="tab" aria-selected="false">Règles</button>
+        <button class="tab" data-tab="settings" role="tab" aria-selected="false">Compte</button>
+      </nav>
+
+      <main class="content">
+        <section id="tab-gallery" class="panel active">
+          <div class="filter-bar">
+            <input id="gallery-search" type="search" placeholder="Rechercher un prompt..." aria-label="Rechercher un prompt" />
+            <button id="btn-filter-fav" type="button" class="btn" title="Favoris uniquement" aria-label="Favoris uniquement">☆</button>
+            <button id="btn-view-toggle" type="button" class="btn" title="Basculer Liste / Grille" aria-label="Basculer Liste ou Grille">⊞</button>
+            <select id="gallery-model-filter" aria-label="Filtrer par modèle">
+              <option value="">Tous</option>
+            </select>
+          </div>
+          <div id="gallery-list" class="gallery-list"></div>
+        </section>
+
+        <section id="tab-generate" class="panel">
+          <div id="nb3-quota-banner" class="quota-alert hidden">
+            <span>Quota quotidien <strong>Nano Banana 3</strong> atteint.</span>
+            <button id="btn-switch-nb21" type="button" class="btn">Basculer vers NB 2.1</button>
+          </div>
+          <form id="gen-form" class="form">
+            <label class="checkbox-row">
+              <input id="gen-batch" type="checkbox" />
+              <span>Mode Batch (un prompt par ligne, max 10)</span>
+            </label>
+            <label>
+              <span>Preset rapide (optionnel)</span>
+              <select id="gen-preset-select" aria-label="Appliquer un preset">
+                <option value="">— Aucun —</option>
+              </select>
+            </label>
+            <label>
+              <span id="gen-prompt-label">Prompt</span>
+              <textarea id="gen-prompt" rows="4" placeholder="Décrivez l'image à générer... (Ctrl+Entrée pour lancer)" required></textarea>
+            </label>
+
+            <div class="dropzone" id="ref-dropzone">
+              <input id="ref-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
+              <div class="dropzone-text">
+                Glissez des images de référence ici ou
+                <button type="button" id="btn-pick-refs" class="link-btn">parcourir</button>
+              </div>
+              <div id="ref-chips" class="chips"></div>
+            </div>
+
+            <div class="row">
+              <label>
+                <span>Modèle</span>
+                <select id="gen-model"></select>
+              </label>
+              <label>
+                <span>Ratio</span>
+                <select id="gen-ratio"></select>
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                <span>Qualité</span>
+                <select id="gen-resolution">
+                  <option value="1k">1K</option>
+                  <option value="2k">2K</option>
+                </select>
+              </label>
+              <label>
+                <span>Nombre</span>
+                <select id="gen-count">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>
+                <span>Réflexion (NB3)</span>
+                <select id="gen-thinking">
+                  <option value="low">Faible (rapide)</option>
+                  <option value="medium" selected>Moyen (équilibré)</option>
+                  <option value="high">Élevé (détaillé)</option>
+                </select>
+              </label>
+              <label>
+                <span>Format de sortie</span>
+                <select id="gen-output-format">
+                  <option value="auto" selected>Auto</option>
+                  <option value="png">PNG (sans perte)</option>
+                  <option value="jpg">JPG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input id="gen-strict" type="checkbox" />
+              <span>Réglages stricts (échouer si ratio/qualité non confirmé)</span>
+            </label>
+            <details class="adv-details">
+              <summary>Options caméra & lumière (optionnel)</summary>
+              <div class="adv-body">
+                <div class="row">
+                  <label>
+                    <span>Plan</span>
+                    <select id="gen-shot-type">
+                      <option value="">Auto</option>
+                      <option value="close_up">Close-up</option>
+                      <option value="medium">Medium</option>
+                      <option value="wide">Wide</option>
+                      <option value="low_angle">Low angle</option>
+                      <option value="high_angle">High angle</option>
+                      <option value="dutch_angle">Dutch angle</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Focale</span>
+                    <select id="gen-focal">
+                      <option value="">Auto</option>
+                      <option value="16mm">16mm</option>
+                      <option value="24mm">24mm</option>
+                      <option value="35mm">35mm</option>
+                      <option value="50mm">50mm</option>
+                      <option value="85mm">85mm</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>Éclairage</span>
+                  <select id="gen-lighting">
+                    <option value="">Auto</option>
+                    <option value="golden_hour">Golden hour</option>
+                    <option value="blue_hour">Blue hour</option>
+                    <option value="dramatic_rim">Dramatic rim</option>
+                    <option value="volumetric_neon">Volumetric neon</option>
+                    <option value="noir_chiaroscuro">Noir chiaroscuro</option>
+                    <option value="soft_studio">Soft studio</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+            <button type="submit" id="btn-generate" class="btn btn-primary">Générer</button>
+          </form>
+        </section>
+
+        <section id="tab-presets" class="panel">
+          <div class="card">
+            <h3>Nouveau preset de style</h3>
+            <form id="preset-form" class="form">
+              <input id="preset-name" type="text" placeholder="Nom du preset (ex. Arcane Film)" required />
+              <div class="row">
+                <select id="preset-model"></select>
+                <select id="preset-ratio"></select>
+              </div>
+              <div class="row">
+                <select id="preset-resolution">
+                  <option value="1k">1K</option>
+                  <option value="2k">2K</option>
+                </select>
+                <select id="preset-thinking">
+                  <option value="low">Faible</option>
+                  <option value="medium" selected>Moyen</option>
+                  <option value="high">Élevé</option>
+                </select>
+              </div>
+              <textarea id="preset-suffix" rows="2" placeholder="Suffixe de style (optionnel)..."></textarea>
+              <button type="submit" class="btn btn-primary">Enregistrer le preset</button>
+            </form>
+          </div>
+          <div id="presets-list" class="gallery-list"></div>
+        </section>
+
+        <section id="tab-rules" class="panel">
+          <div class="card">
+            <h3>Nouvelle règle agent / génération</h3>
+            <p class="small muted" style="margin:0 0 8px">Les règles actives sont injectées automatiquement dans les générations et accessibles aux agents via <code>flow_list_rules</code>.</p>
+            <form id="rule-form" class="form">
+              <input id="rule-edit-id" type="hidden" />
+              <div class="row">
+                <input id="rule-name" type="text" placeholder="Nom (ex. Zéro référence implicite)" required />
+                <select id="rule-scope" aria-label="Portée de la règle">
+                  <option value="all" selected>Toutes (génération + édition)</option>
+                  <option value="generate">Génération uniquement</option>
+                  <option value="edit">Édition uniquement</option>
+                </select>
+              </div>
+              <textarea id="rule-text" rows="3" placeholder="Décrivez précisément la règle que l'IA doit respecter..." required></textarea>
+              <div class="btn-row" style="margin-top:0">
+                <button type="submit" id="btn-save-rule" class="btn btn-primary">Enregistrer la règle</button>
+                <button type="button" id="btn-cancel-rule" class="btn hidden">Annuler</button>
+              </div>
+            </form>
+          </div>
+          <div class="btn-row" style="margin-bottom:10px;align-items:center">
+            <input id="rules-search" type="search" placeholder="Filtrer les règles..." aria-label="Filtrer les règles" style="flex:1;min-width:140px" />
+            <button id="btn-export-rules" type="button" class="btn">Exporter JSON</button>
+            <button id="btn-import-rules" type="button" class="btn">Importer JSON</button>
+            <input id="rules-import-input" type="file" accept="application/json,.json" hidden />
+          </div>
+          <div id="rules-list" class="gallery-list"></div>
+        </section>
+
+        <section id="tab-settings" class="panel">
+          <div class="card">
+            <h3>Compte Google Flow</h3>
+            <p id="account-status" class="muted">Statut : inconnu</p>
+            <p id="account-email" class="muted"></p>
+            <p id="account-message" class="small muted"></p>
+            <div class="btn-row">
+              <button id="btn-login" class="btn btn-primary">Connexion manuelle</button>
+              <button id="btn-check-auth" class="btn">Vérifier la session</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <h3 style="margin:0">Comptes Google enregistrés</h3>
+              <button id="btn-refresh-all-accounts" type="button" class="btn">Vérifier tous les comptes</button>
+            </div>
+            <div id="accounts-list" class="accounts-list"></div>
+            <form id="add-account-form" class="add-account-row">
+              <input id="new-account-label" type="text" placeholder="Nom du nouveau compte (ex. Perso 2)" aria-label="Nom du nouveau compte" />
+              <button type="submit" class="btn btn-primary">+ Ajouter</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Statistiques de crédits</h3>
+            <p id="credit-stats-summary" class="small muted">Aucune donnée encore.</p>
+          </div>
+
+          <div class="card usage-card">
+            <div class="usage-header">
+              <span class="usage-title">Usage</span>
+              <select id="quota-plan-select" class="usage-plan-select" title="Forfait Google Flow">
+                <option value="free">Free</option>
+                <option value="plus">AI Plus</option>
+                <option value="pro" selected>AI Pro</option>
+                <option value="ultra">AI Ultra</option>
+              </select>
+            </div>
+            <div id="model-quotas-list" class="usage-groups">
+              <p class="small muted">Chargement...</p>
+            </div>
+            <div class="usage-footer">
+              <div>
+                <div class="usage-footer-plan" id="usage-footer-plan">Google AI Pro</div>
+                <div class="usage-footer-sub" id="usage-footer-sub">Estimations indicatives par modèle</div>
+              </div>
+              <span id="usage-footer-credits" class="usage-credits-pill">— cr.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Projet actif</h3>
+            <select id="project-select"></select>
+            <div class="btn-row" style="margin-top:8px">
+              <button id="btn-create-project" class="btn">Nouveau projet Flow</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Paramètres & garde-fou</h3>
+            <form id="settings-form" class="form">
+              <label>
+                <span>Plafond de crédits par tâche (optionnel)</span>
+                <input id="set-max-credits" type="number" min="0" placeholder="Illimité si vide" />
+              </label>
+              <label>
+                <span>Serveur proxy (optionnel)</span>
+                <input id="set-proxy" type="text" placeholder="http://127.0.0.1:7890" />
+              </label>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="region-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Retouche par zone NB3">
+      <div class="modal-card">
+        <div class="modal-head">
+          <strong>Retouche par zone (NB3)</strong>
+          <button id="btn-close-region" type="button" class="btn btn-ghost" aria-label="Fermer">✕</button>
+        </div>
+        <div class="region-toolbar">
+          <button id="btn-toggle-grid" type="button" class="btn">Grille 10×10</button>
+          <button id="btn-reset-region" type="button" class="btn">Réinitialiser</button>
+          <button id="btn-detect-objects" type="button" class="btn">Objets NB3</button>
+        </div>
+        <div id="region-objects-chips" class="chips" style="margin:0 0 8px"></div>
+        <p class="small muted" style="margin:0 0 8px">Glissez sur l'image pour tracer la zone à modifier.</p>
+        <div id="region-stage" class="region-stage">
+          <img id="region-img" alt="Sélection de zone" />
+          <div id="region-grid-overlay" class="region-grid-overlay hidden"></div>
+          <div id="region-rect" class="region-rect hidden"></div>
+        </div>
+        <p id="region-coords" class="small muted" style="margin:6px 0">Zone : aucune</p>
+        <form id="region-form" class="form">
+          <textarea id="region-prompt" rows="2" placeholder="Décrivez la modification de la zone..." required></textarea>
+          <div class="row">
+            <select id="region-thinking" aria-label="Niveau de réflexion">
+              <option value="low">Faible</option>
+              <option value="medium">Moyen</option>
+              <option value="high" selected>Élevé</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Modifier la zone</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Comparateur Avant Après">
+      <div class="modal-card">
+        <div class="modal-head">
+          <strong>Comparateur Avant / Après</strong>
+          <button id="btn-close-compare" type="button" class="btn btn-ghost" aria-label="Fermer">✕</button>
+        </div>
+        <div class="compare-stage">
+          <img id="compare-after" class="compare-img" alt="Après" />
+          <div id="compare-before-wrap" class="compare-before-wrap">
+            <img id="compare-before" class="compare-img" alt="Avant" />
+          </div>
+        </div>
+        <input id="compare-slider" type="range" min="0" max="100" value="50" style="margin-top:8px" aria-label="Curseur de comparaison" />
+        <div class="row small muted" style="text-align:center"><span>◀ Avant</span><span>Après ▶</span></div>
+      </div>
+    </div>
+
+    <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Aperçu plein écran">
+      <div class="modal-card lightbox-card">
+        <div class="modal-head">
+          <span id="lightbox-meta" class="small muted">Image</span>
+          <button id="btn-close-lightbox" type="button" class="btn btn-ghost" aria-label="Fermer">✕</button>
+        </div>
+        <div class="lightbox-stage">
+          <button id="btn-lb-prev" type="button" class="btn lb-nav lb-prev" aria-label="Image précédente">‹</button>
+          <img id="lightbox-img" alt="Aperçu plein écran" />
+          <button id="btn-lb-next" type="button" class="btn lb-nav lb-next" aria-label="Image suivante">›</button>
+        </div>
+        <div class="btn-row" style="justify-content:center;margin-top:10px">
+          <button id="btn-lb-copy" type="button" class="btn">Copier chemin</button>
+          <button id="btn-lb-open" type="button" class="btn">Ouvrir fichier</button>
+          <button id="btn-lb-region" type="button" class="btn btn-primary">Retoucher zone</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module">/*__INLINE_JS__*/</script>
+  </body>
+</html>
