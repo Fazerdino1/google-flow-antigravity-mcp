@@ -1,4 +1,4 @@
-# Règles du plugin Google Flow Images
+# Règles du plugin Google Flow MCP
 
 - Pour générer ou modifier des images avec Google Flow, utiliser les outils MCP `google-flow-antigravity-mcp_studio`.
 - **Routage hybride intelligent (choisir la couche adaptée à la complexité)** :

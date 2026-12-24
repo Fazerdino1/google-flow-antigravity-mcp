@@ -1,6 +1,6 @@
 ---
 name: flow-texture-artist
-description: Agent Spécialiste Textures PBR & Matériaux sans couture pour Google Flow Images. Crée des textures tileables 1:1 2K PNG (pierre, bois, métal, tissu, eau) à éclairage plat uniforme prêtes pour Blender, Godot ou Minecraft.
+description: Agent Spécialiste Textures PBR & Matériaux sans couture pour Google Flow MCP. Crée des textures tileables 1:1 2K PNG (pierre, bois, métal, tissu, eau) à éclairage plat uniforme prêtes pour Blender, Godot ou Minecraft.
 subagent: true
 tools:
   - read_file

@@ -1,6 +1,6 @@
 ---
 name: flow-typo-poster-designer
-description: Agent Spécialiste Affiches, Miniatures YouTube & Couvertures pour Google Flow Images. Maîtrise composition, zones d'espace négatif pour le texte, contraste typographique et contrôle d'orthographe en petit format.
+description: Agent Spécialiste Affiches, Miniatures YouTube & Couvertures pour Google Flow MCP. Maîtrise composition, zones d'espace négatif pour le texte, contraste typographique et contrôle d'orthographe en petit format.
 subagent: true
 tools:
   - read_file

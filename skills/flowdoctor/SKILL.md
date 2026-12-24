@@ -1,7 +1,7 @@
 ---
 name: flowdoctor
 description: >-
-  Diagnostic complet du plugin Google Flow Images en 1 commande : session
+  Diagnostic complet du plugin Google Flow MCP en 1 commande : session
   Chrome, tous les comptes (flow_refresh_all_accounts), quotas par modèle,
   règles actives et tests unitaires (node --test). Utilisé quand
   l'utilisateur tape /flowdoctor.

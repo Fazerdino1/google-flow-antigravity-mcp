@@ -2,12 +2,12 @@
 name: flow-pixelart-minecraft
 description: >-
   Runbook GameDev pour générer, découper et détourer des textures et items
-  Minecraft / RPG pixel art via Google Flow Images (1:1, 2K, PNG, strictSettings,
+  Minecraft / RPG pixel art via Google Flow MCP (1:1, 2K, PNG, strictSettings,
   #FF00FF chroma-key, flow_slice_sheet avec autoTrim, removeInnerPureHoles,
   protectInnerColor et smart downscale).
 ---
 
-# Pixel Art & Textures Minecraft — Google Flow Images
+# Pixel Art & Textures Minecraft — Google Flow MCP
 
 ## 1. Génération de la planche
 - Appeler `flow_generate_image` (ou `flow_batch_generate`) avec :

@@ -1,13 +1,13 @@
 ---
 name: flow-batch-production
 description: >-
-  Runbook de production en série sur Google Flow Images : flow_batch_generate
+  Runbook de production en série sur Google Flow MCP : flow_batch_generate
   asynchrone (wait/waitTimeoutMs), suivi flow_list_jobs, reprise flow_retry_job,
   garde-fou maxCredits, statistiques flow_credit_stats et export
   flow_export_images.
 ---
 
-# Production Batch — Google Flow Images
+# Production Batch — Google Flow MCP
 
 ## Procédure
 1. Vérifier la session et le solde via `flow_status` + `flow_credit_stats`.

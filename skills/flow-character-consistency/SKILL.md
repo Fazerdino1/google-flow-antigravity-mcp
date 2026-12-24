@@ -2,12 +2,12 @@
 name: flow-character-consistency
 description: >-
   Maintenir une cohérence stricte de personnage et de style entre plusieurs
-  plans Google Flow Images grâce aux presets (flow_save_preset), aux
+  plans Google Flow MCP grâce aux presets (flow_save_preset), aux
   références multi-rôles (character/style/pose), aux projets dédiés
   (flow_create_project, flow_rename_project) et à flow_sync_project_gallery.
 ---
 
-# Cohérence Personnage & Style — Google Flow Images
+# Cohérence Personnage & Style — Google Flow MCP
 
 ## Bonnes pratiques
 1. **Un projet Flow dédié par univers/campagne** (`flow_create_project` + `flow_rename_project`).

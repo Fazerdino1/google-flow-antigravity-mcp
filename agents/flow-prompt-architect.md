@@ -1,6 +1,6 @@
 ---
 name: flow-prompt-architect
-description: Agent Architecte de Prompts Explicites pour Google Flow Images. Traduit toute référence culturelle ou idée courte en promptSpec JSON 100 % explicite (proportions, courbures, codes hex, matières PBR, négatifs sans contradiction).
+description: Agent Architecte de Prompts Explicites pour Google Flow MCP. Traduit toute référence culturelle ou idée courte en promptSpec JSON 100 % explicite (proportions, courbures, codes hex, matières PBR, négatifs sans contradiction).
 subagent: true
 tools:
   - read_file

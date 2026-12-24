@@ -148,7 +148,7 @@ let modelsList: Array<{ id: string; label: string }> = [
 ];
 let ratiosList: string[] = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9"];
 
-const app = new App({ name: "Google Flow Images", version: "2.5.0" }, {});
+const app = new App({ name: "Google Flow MCP", version: "2.5.0" }, {});
 
 let galleryGridMode = (() => {
   try {

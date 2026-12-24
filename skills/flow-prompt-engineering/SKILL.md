@@ -1,13 +1,13 @@
 ---
 name: flow-prompt-engineering
 description: >-
-  Guide de prompting structuré pour Google Flow Images (Nano Banana 3) :
+  Guide de prompting structuré pour Google Flow MCP (Nano Banana 3) :
   utilisation de promptSpec, caméra, focale, profondeur de champ, lightingPreset,
   références multi-rôles, negativeConstraints et vérification anti-contradiction
   lintPromptSpec.
 ---
 
-# Prompt Engineering — Google Flow Images
+# Prompt Engineering — Google Flow MCP
 
 Utilisez ce skill pour obtenir des générations **ultra fidèles et reproductibles** avec `flow_generate_image` et `flow_batch_generate`.
 

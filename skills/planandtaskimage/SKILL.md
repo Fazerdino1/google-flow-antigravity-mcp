@@ -10,7 +10,7 @@ description: >-
 
 # `/planandtaskimage` — Plan Complet + Tâches Pas-à-Pas (Image)
 
-Tu dois produire **deux livrables synchronisés** avant toute génération d'image sur Google Flow Images (`google-flow-antigravity-mcp_studio`) :
+Tu dois produire **deux livrables synchronisés** avant toute génération d'image sur Google Flow MCP (`google-flow-antigravity-mcp_studio`) :
 1. Un **plan d'image complet** (`image_plan.md`, niveau `/planimage`).
 2. Une **liste de tâches atomiques** (`image_tasks.md` + `update_steps`) prête à être exécutée étape par étape après approbation.
 

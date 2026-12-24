@@ -1,4 +1,4 @@
-# Google Flow Images — Plugin Antigravity (`v2.5.0`)
+# Google Flow MCP — Plugin Antigravity (`v2.5.0`)
 
 Plugin MCP + UI/GUI latérale pour piloter **Google Flow (`flow.google.com`)** depuis Antigravity avec :
 - **Multi-comptes Google isolés** (profils Chrome, projets, `activeProjectId` et quotas séparés par compte)

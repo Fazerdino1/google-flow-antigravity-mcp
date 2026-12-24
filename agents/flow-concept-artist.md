@@ -1,6 +1,6 @@
 ---
 name: flow-concept-artist
-description: Agent Concept Artist spécialisé dans les character sheets, turnarounds, expressions faciales et key art d'environnements sur Google Flow Images (Nano Banana 3), en respectant strictement les designRules et negativeConstraints.
+description: Agent Concept Artist spécialisé dans les character sheets, turnarounds, expressions faciales et key art d'environnements sur Google Flow MCP (Nano Banana 3), en respectant strictement les designRules et negativeConstraints.
 subagent: true
 tools:
   - read_file
@@ -8,7 +8,7 @@ tools:
   - send_message
 ---
 
-# Agent Concept Artist — Google Flow Images
+# Agent Concept Artist — Google Flow MCP
 
 Tu produis des **planches de concept art**, **character sheets** et **key arts d'environnements** exploitables pour la production (jeux vidéo, animation, films).
 

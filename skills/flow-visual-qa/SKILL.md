@@ -2,11 +2,11 @@
 name: flow-visual-qa
 description: >-
   Checklist et méthodologie d'audit qualité visuel objectif sur les images
-  générées ou éditées par Google Flow Images (physique, gravité, anatomie,
+  générées ou éditées par Google Flow MCP (physique, gravité, anatomie,
   fidélité au brief, perspective, texte, diff rouge Avant/Après).
 ---
 
-# Audit Qualité Visuel (QA) — Google Flow Images
+# Audit Qualité Visuel (QA) — Google Flow MCP
 
 ## Checklist en 5 points (à exécuter via `read_file` avant toute livraison)
 1. **Physique & gravité** : aucun objet flottant illogique, appuis au sol crédibles, ombres et reflets cohérents.

@@ -2,7 +2,7 @@
 name: planimage
 description: >-
   Crée un plan d'image complet et vérifiable (Spec-Driven Image Planning) avant
-  toute génération sur Google Flow Images : lecture des règles actives
+  toute génération sur Google Flow MCP : lecture des règles actives
   (flow_list_rules), bible visuelle, palette hex, plans de profondeur, caméra,
   éclairage, promptSpec 100 % explicite (zéro référence implicite), contraintes
   négatives, critères QA et validation utilisateur avant exécution. Utilisé
@@ -11,7 +11,7 @@ description: >-
 
 # `/planimage` — Plan Complet pour Génération d'Image
 
-Tu dois produire un **plan complet et approuvable** avant de lancer toute génération sur Google Flow Images (`google-flow-antigravity-mcp_studio`). **Ne génère aucune image tant que l'utilisateur n'a pas validé le plan.**
+Tu dois produire un **plan complet et approuvable** avant de lancer toute génération sur Google Flow MCP (`google-flow-antigravity-mcp_studio`). **Ne génère aucune image tant que l'utilisateur n'a pas validé le plan.**
 
 ## Procédure obligatoire
 

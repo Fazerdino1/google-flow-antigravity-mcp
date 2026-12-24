@@ -64,7 +64,7 @@ function loadAppHtml(): string {
       return fs.readFileSync(filePath, "utf8");
     }
   }
-  return `<!doctype html><html><body style="font-family:sans-serif;padding:16px"><h2>Google Flow Images</h2><p>Bundle UI introuvable. Lancez <code>npm run build:ui</code>.</p></body></html>`;
+  return `<!doctype html><html><body style="font-family:sans-serif;padding:16px"><h2>Google Flow MCP</h2><p>Bundle UI introuvable. Lancez <code>npm run build:ui</code>.</p></body></html>`;
 }
 
 function textResult(text: string, structuredContent?: Record<string, unknown>, isError = false) {
@@ -283,8 +283,8 @@ server.registerResource(
   "google-flow-antigravity-mcp-app",
   APP_URI,
   {
-    title: "Google Flow Images",
-    description: "Panneau latéral Google Flow Images (galerie, compte, crédits, paramètres).",
+    title: "Google Flow MCP",
+    description: "Panneau latéral Google Flow MCP (galerie, compte, crédits, paramètres).",
     mimeType: "text/html;profile=mcp-app",
   },
   async () => ({
@@ -334,8 +334,8 @@ server.registerTool(
 server.registerTool(
   "open_studio",
   {
-    title: "Google Flow Images",
-    description: "Ouvre ou rafraîchit le panneau latéral Google Flow Images.",
+    title: "Google Flow MCP",
+    description: "Ouvre ou rafraîchit le panneau latéral Google Flow MCP.",
     inputSchema: {
       focusJobId: z.string().optional().describe("ID d'une tâche à mettre en avant dans la galerie."),
       notice: z.string().optional().describe("Message court à afficher en haut du panneau."),
@@ -344,8 +344,8 @@ server.registerTool(
       ui: { resourceUri: APP_URI },
       "com.google.antigravity/ui": {
         entrypoints: [
-          { type: "aux_pane", title: "Google Flow Images" },
-          { type: "global", title: "Google Flow Images" },
+          { type: "aux_pane", title: "Google Flow MCP" },
+          { type: "global", title: "Google Flow MCP" },
         ],
       },
     },
@@ -353,7 +353,7 @@ server.registerTool(
   async ({ focusJobId, notice }) => {
     const state = store.getState();
     return textResult(
-      notice || `Panneau Google Flow Images prêt (${state.jobs.length} tâche(s), compte : ${state.account.status}).`,
+      notice || `Panneau Google Flow MCP prêt (${state.jobs.length} tâche(s), compte : ${state.account.status}).`,
       {
         state,
         focusJobId,
@@ -1924,7 +1924,7 @@ server.registerTool(
   "flow_get_job",
   {
     title: "Détails d'une tâche",
-    description: "Retourne l'état et les fichiers de sortie d'une tâche Google Flow Images.",
+    description: "Retourne l'état et les fichiers de sortie d'une tâche Google Flow MCP.",
     inputSchema: {
       jobId: z.string(),
     },

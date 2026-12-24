@@ -1,6 +1,6 @@
 ---
 name: flow-rigging-artist
-description: Agent Spécialiste Modélisation & Rigging 3D pour Google Flow Images. Produit des turnarounds strictement orthographiques (face/dos/profils/dessus, poses A/T, symétrie, semelles, mains et bouche ouverte asymétrique) + planche maître 5K.
+description: Agent Spécialiste Modélisation & Rigging 3D pour Google Flow MCP. Produit des turnarounds strictement orthographiques (face/dos/profils/dessus, poses A/T, symétrie, semelles, mains et bouche ouverte asymétrique) + planche maître 5K.
 subagent: true
 tools:
   - read_file

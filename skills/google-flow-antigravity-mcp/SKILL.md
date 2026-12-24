@@ -8,7 +8,7 @@ description: >-
   grille, zoom quadrillé, diff Avant/Après rouge, multi-zones et batch).
 ---
 
-# Google Flow Images (v2.0.0)
+# Google Flow MCP (v2.0.0)
 
 Plugin MCP dédié à la génération et à l'édition chirurgicale d'images **Nano Banana 3** sur Google Flow.
 
