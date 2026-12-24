@@ -1,8 +1,8 @@
 {
   "name": "google-flow-antigravity-mcp",
   "displayName": "Google Flow MCP",
-  "version": "2.5.0",
-  "description": "Suite complète Google Flow (Nano Banana 3 / 2.1 / 2 Lite) pour Antigravity : multi-comptes isolés, quotas par modèle (UI anneaux SVG), règles personnalisées auto-injectées, édition chirurgicale NB3 avec diff rouge, spritesheets Minecraft, 16 agents spécialisés et 35 commandes slash.",
+  "version": "2.6.0",
+  "description": "Suite complète Google Flow (Nano Banana 3 / 2.1 / 2 Lite) pour Antigravity : multi-comptes isolés, quotas par modèle (UI anneaux SVG), règles personnalisées auto-injectées, édition chirurgicale NB3 avec diff rouge, spritesheets Minecraft, 16 agents spécialisés et 36 commandes slash.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Ouvre le panneau Google Flow MCP et vérifie mon compte et mes crédits",

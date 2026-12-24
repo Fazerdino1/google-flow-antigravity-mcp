@@ -492,6 +492,7 @@ test("MCP stdio server responds to initialize and tools/list", async () => {
       "flow_list_projects",
       "flow_create_project",
       "flow_select_project",
+      "flow_validate_prompt",
       "flow_generate_image",
       "flow_batch_generate",
       "flow_edit_image",

@@ -181,6 +181,24 @@ export async function collectEditorHistoryImageUrls(page: Page): Promise<string[
   return urls.filter((u) => !isLikelyAvatarOrIconUrl(u));
 }
 
+export async function clickLatestHistoryVersionIfPresent(page: Page): Promise<boolean> {
+  if (!/\/edit\//i.test(page.url())) return false;
+  try {
+    const thumbs = page.locator(
+      "[class*='history' i] button, [aria-label*='history' i] button, [role='listbox'] [role='option'], [class*='version' i] button"
+    );
+    const count = await thumbs.count().catch(() => 0);
+    if (count >= 2) {
+      await thumbs.last().click({ timeout: 1500 }).catch(() => {});
+      await page.waitForTimeout(300);
+      return true;
+    }
+  } catch {
+    // ignore absent history strip
+  }
+  return false;
+}
+
 export async function clickOptionIfVisible(
   page: Page,
   patterns: string[],

@@ -121,6 +121,16 @@ function mimeFromExt(filePath: string): string {
   return "image/png";
 }
 
+import {
+  depthOfFieldSchema,
+  focalLengthSchema,
+  lightingPresetSchema,
+  promptSpecSchema,
+  regionSchema as baseRegionSchema,
+  shotTypeSchema,
+  typedReferencesSchema,
+} from "./flow-schemas.js";
+
 const dataDir = parseDataDirArg(process.argv.slice(2));
 const store = new FlowStore(dataDir);
 const browser = new FlowBrowserManager(store);
@@ -128,76 +138,10 @@ const driver = new FlowImageDriver(store, browser);
 
 const server = new McpServer({
   name: "google-flow-antigravity-mcp",
-  version: "2.4.2",
+  version: "2.6.0",
 });
 
-const promptSpecSchema = z
-  .object({
-    subject: z.string().optional(),
-    poseOrAction: z.string().optional(),
-    designRules: z.array(z.string()).optional(),
-    environment: z.string().optional(),
-    lighting: z.string().optional(),
-    camera: z.string().optional(),
-    style: z.string().optional(),
-    palette: z.string().optional(),
-    mood: z.string().optional(),
-    textOverlay: z.string().optional(),
-    negativeConstraints: z.array(z.string()).optional(),
-  })
-  .optional()
-  .describe("Brief visuel structuré compilé automatiquement en prompt précis.");
-
-const typedReferencesSchema = z
-  .array(
-    z.object({
-      path: z.string().min(1),
-      role: z.enum(["character", "style", "pose", "background", "composition", "object"]),
-      notes: z.string().optional(),
-    })
-  )
-  .optional()
-  .describe("Images de référence multi-rôles (character, style, pose, background, composition, object).");
-
-const shotTypeSchema = z
-  .enum([
-    "extreme_close_up",
-    "close_up",
-    "medium_close_up",
-    "medium",
-    "wide",
-    "extreme_wide",
-    "low_angle",
-    "high_angle",
-    "bird_eye",
-    "dutch_angle",
-    "over_the_shoulder",
-  ])
-  .optional();
-
-const focalLengthSchema = z.enum(["16mm", "24mm", "35mm", "50mm", "85mm", "135mm"]).optional();
-const depthOfFieldSchema = z.enum(["shallow", "balanced", "deep"]).optional();
-const lightingPresetSchema = z
-  .enum([
-    "dramatic_rim",
-    "volumetric_neon",
-    "golden_hour",
-    "blue_hour",
-    "noir_chiaroscuro",
-    "soft_studio",
-    "overcast_cinematic",
-  ])
-  .optional();
-
-const regionSchema = z
-  .object({
-    x: z.number().min(0).max(1),
-    y: z.number().min(0).max(1),
-    width: z.number().min(0.01).max(1),
-    height: z.number().min(0.01).max(1),
-  })
-  .optional()
-  .describe("Zone normalisée (0..1) optionnelle sur l'image.");
+const regionSchema = baseRegionSchema.optional();
 
 async function runNb3EditTool(opts: {
   sourceImagePath: string;
@@ -551,6 +495,61 @@ function applyPreset(
     count: opts.count ?? preset?.count ?? 1,
   };
 }
+
+// --- Prompt Validation (Dry-run) ---
+server.registerTool(
+  "flow_validate_prompt",
+  {
+    title: "Valider et compiler un prompt (dry-run)",
+    description: "Compile un promptSpec, détecte les contradictions et références implicites (lintPromptSpec) et prévisualise les règles actives sans consommer de quota ni de crédits.",
+    inputSchema: {
+      prompt: z.string().optional(),
+      promptSpec: promptSpecSchema,
+      references: typedReferencesSchema,
+      shotType: shotTypeSchema,
+      focalLength: focalLengthSchema,
+      depthOfField: depthOfFieldSchema,
+      lightingPreset: lightingPresetSchema,
+      scope: z.enum(["generate", "edit"]).optional().default("generate"),
+    },
+  },
+  async (args) => {
+    const compiled = compilePromptSpec({
+      prompt: args.prompt,
+      spec: args.promptSpec as PromptSpec | undefined,
+      shotType: args.shotType as ShotType | undefined,
+      focalLength: args.focalLength as FocalLength | undefined,
+      depthOfField: args.depthOfField as DepthOfField | undefined,
+      lightingPreset: args.lightingPreset as LightingPreset | undefined,
+      references: args.references as TypedReference[] | undefined,
+    });
+    const warnings = lintPromptSpec({
+      prompt: args.prompt,
+      spec: args.promptSpec as PromptSpec | undefined,
+    });
+    const activeRules = store.getActiveRulesText(args.scope ?? "generate");
+    const finalPrompt =
+      activeRules.length > 0 && compiled
+        ? `${compiled}. Mandatory rules: ${activeRules.join("; ")}`
+        : compiled;
+    const lines = [
+      `Longueur finale : ${finalPrompt.length} caractères`,
+      `Règles actives (${args.scope ?? "generate"}) : ${activeRules.length}`,
+      warnings.length > 0
+        ? `Alertes (${warnings.length}) :\n- ${warnings.join("\n- ")}`
+        : "Alertes : aucune (brief propre).",
+      "",
+      finalPrompt || "(prompt vide)",
+    ];
+    return textResult(lines.join("\n"), {
+      valid: Boolean(compiled) && warnings.length === 0,
+      compiledPrompt: compiled,
+      finalPrompt,
+      activeRulesCount: activeRules.length,
+      warnings,
+    });
+  }
+);
 
 // --- Image Generation ---
 server.registerTool(
@@ -2119,11 +2118,16 @@ server.registerTool(
   async () => {
     const state = store.getState();
     const modelQuotas = store.getModelQuotas({ windowHours: 24 });
+    const accountQuotas: Record<string, ReturnType<typeof store.getModelQuotas>> = {};
+    for (const acc of store.listAccounts().accounts) {
+      accountQuotas[acc.id] = store.getModelQuotas({ windowHours: 24, accountId: acc.id });
+    }
     return textResult("ok", {
       state,
       models: IMAGE_MODELS,
       aspectRatios: ASPECT_RATIOS,
       modelQuotas,
+      accountQuotas,
     });
   }
 );

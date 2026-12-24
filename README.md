@@ -1,4 +1,4 @@
-# Google Flow MCP — Plugin Antigravity (`v2.5.0`)
+# Google Flow MCP — Plugin Antigravity (`v2.6.0`)
 
 Plugin MCP + UI/GUI latérale pour piloter **Google Flow (`flow.google.com`)** depuis Antigravity avec :
 - **Multi-comptes Google isolés** (profils Chrome, projets, `activeProjectId` et quotas séparés par compte)
@@ -6,7 +6,7 @@ Plugin MCP + UI/GUI latérale pour piloter **Google Flow (`flow.google.com`)** d
 - **Règles personnalisées utilisateur** stockées, modifiables dans l'onglet **Règles** (ON/OFF, portée, recherche, import/export JSON) et **auto-injectées** dans `flow_generate_image`, `flow_batch_generate` et `flow_edit_image`
 - **Édition chirurgicale Nano Banana 3** (grille 10×10, zoom `0.05`, détection d'objets natifs, capture pile `V2 / History`, diff `Avant | Après | Différences (rouge)`)
 - **Pipeline Pixel Art / Spritesheets GameDev** (`flow_slice_sheet` en Node pur via `sharp`, `autoTrim`, trous purs percés, protection des couleurs internes)
-- **16 agents spécialisés** & **35 skills / commandes slash**
+- **16 agents spécialisés** & **36 skills / commandes slash** (incluant `/grill-me-image`)
 
 ---
 
@@ -63,7 +63,7 @@ google-flow-antigravity-mcp/
 
 ## Commandes Slash (`skills/`)
 
-- **Planification** : `/planimage`, `/planandtaskimage`, `/promptrefine`
+- **Planification** : `/grill-me-image`, `/planimage`, `/planandtaskimage`, `/promptrefine`
 - **Création** : `/turnaround`, `/expressions`, `/posesheet`, `/redesign`, `/envart`, `/storyboard`, `/texture`, `/lighting`, `/imgvar`, `/imgstyle`, `/spritesheet`, `/poster`
 - **Audit & Retouche** : `/auditimage`, `/fiximage`, `/imgdiff`, `/cutout`, `/recolor`, `/compareall`, `/upscalecheck`
 - **Production & Admin** : `/batchimage`, `/exportpack`, `/flowstatus`, `/switchacc`, `/imgrule`, `/flowdoctor`

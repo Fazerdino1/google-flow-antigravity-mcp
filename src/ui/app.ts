@@ -135,6 +135,7 @@ interface ModelQuotaReport {
 const previewCache = new Map<string, string>();
 let currentState: FlowState | undefined;
 let currentModelQuotas: ModelQuotaReport | undefined;
+let currentAccountQuotas: Record<string, ModelQuotaReport> = {};
 let uploadedRefs: UploadedRef[] = [];
 let pollTimer: number | undefined;
 let filterFavOnly = false;
@@ -148,7 +149,7 @@ let modelsList: Array<{ id: string; label: string }> = [
 ];
 let ratiosList: string[] = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9"];
 
-const app = new App({ name: "Google Flow MCP", version: "2.5.0" }, {});
+const app = new App({ name: "Google Flow MCP", version: "2.6.0" }, {});
 
 let galleryGridMode = (() => {
   try {
@@ -451,7 +452,7 @@ async function openRegionModal(imgPath: string): Promise<void> {
   $("region-coords").textContent = "Zone : aucune";
   ($("region-prompt") as HTMLTextAreaElement).value = "";
   const imgEl = $("region-img") as HTMLImageElement;
-  await loadPreview(imgPath, imgEl);
+  await loadPreview(imgPath, imgEl, 1400);
   $("region-modal").classList.remove("hidden");
 }
 
@@ -475,7 +476,7 @@ async function renderLightbox(): Promise<void> {
   $("lightbox-meta").textContent = [`${lightboxIndex + 1}/${lightboxItems.length}`, dims, kb]
     .filter(Boolean)
     .join(" · ");
-  await loadPreview(item.path, img);
+  await loadPreview(item.path, img, 1400);
 }
 
 async function openLightbox(
@@ -704,6 +705,19 @@ function renderGallery(state: FlowState): void {
       };
       actions.appendChild(regenBtn);
 
+      const copyPromptBtn = document.createElement("button");
+      copyPromptBtn.className = "btn";
+      copyPromptBtn.textContent = "Copier prompt";
+      copyPromptBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(job.prompt);
+          showToast("Prompt copié !", "success");
+        } catch {
+          showToast("Copie impossible dans ce contexte.", "error");
+        }
+      };
+      actions.appendChild(copyPromptBtn);
+
       if (canMessage && files.length > 0) {
         const sendBtn = document.createElement("button");
         sendBtn.className = "btn";
@@ -909,6 +923,16 @@ function renderAccounts(state: FlowState): void {
 
     const actions = document.createElement("div");
     actions.className = "account-item-actions";
+    const accReport = currentAccountQuotas[acc.id];
+    const accNb3 = accReport?.models.find((m) => m.model === "Nano Banana 3");
+    if (accNb3) {
+      const qBadge = document.createElement("span");
+      const isHit = accNb3.status === "quota_reached";
+      const pct = isHit ? 0 : Math.max(0, Math.round((1 - accNb3.imagesLast24h / POOL_CAPS.nb3[selectedQuotaPlan]) * 100));
+      qBadge.className = `badge${isHit ? " quota_reached" : ""}`;
+      qBadge.textContent = isHit ? "NB3 0%" : `NB3 ${pct}%`;
+      actions.appendChild(qBadge);
+    }
     if (isActive) {
       const badge = document.createElement("span");
       badge.className = "badge";
@@ -1181,11 +1205,13 @@ async function refreshState(): Promise<void> {
           models?: Array<{ id: string; label: string }>;
           aspectRatios?: string[];
           modelQuotas?: ModelQuotaReport;
+          accountQuotas?: Record<string, ModelQuotaReport>;
         }
       | undefined;
     if (sc?.models) modelsList = sc.models;
     if (sc?.aspectRatios) ratiosList = sc.aspectRatios;
     if (sc?.modelQuotas) currentModelQuotas = sc.modelQuotas;
+    if (sc?.accountQuotas) currentAccountQuotas = sc.accountQuotas;
     if (sc?.state) render(sc.state);
   } catch (err) {
     showNotice(`Erreur de chargement : ${String(err)}`, true);

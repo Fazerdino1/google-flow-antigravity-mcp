@@ -43,6 +43,7 @@ import {
 import {
   assertNotAborted,
   classifyPublicErrors,
+  clickLatestHistoryVersionIfPresent,
   clickOptionIfVisible,
   collectDomImageUrls,
   collectEditorHistoryImageUrls,
@@ -1616,8 +1617,13 @@ export class FlowImageDriver {
               addCandidateUrl(url);
             }
             if (capturedUrls.length < job.count) {
-              for (const url of await collectEditorHistoryImageUrls(page)) {
+              const histUrls = await collectEditorHistoryImageUrls(page);
+              const beforeLen = capturedUrls.length;
+              for (const url of histUrls) {
                 addCandidateUrl(url);
+              }
+              if (capturedUrls.length > beforeLen) {
+                await clickLatestHistoryVersionIfPresent(page);
               }
             }
             if (capturedUrls.length >= job.count) break;
