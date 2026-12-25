@@ -8,7 +8,7 @@
     "build:ui": "node src/ui/build.mjs",
     "build": "npm run build:server && npm run build:ui",
     "start": "node dist/server/index.js",
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "studio": "node dist/server/index.js --web-ui",
     "docs:i18n": "node scripts/generate-readmes.mjs",
     "install:goose": "node scripts/install-goose.mjs"
