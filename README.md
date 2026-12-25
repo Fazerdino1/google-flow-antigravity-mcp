@@ -8,6 +8,7 @@
 [![Licence](https://img.shields.io/badge/licence-MIT-22c55e?style=flat-square)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522-16a34a?style=flat-square)](https://nodejs.org)
 [![Outils MCP](https://img.shields.io/badge/outils%20MCP-54-38bdf8?style=flat-square)](#-les-54-outils-mcp)
+[![Langues](https://img.shields.io/badge/langues-40%20%28RTL%29-a855f7?style=flat-square)](#-multilingue--40-langues-support%C3%A9es)
 [![Agents](https://img.shields.io/badge/agents%20sp%C3%A9cialis%C3%A9s-16-818cf8?style=flat-square)](#-16-agents-sp%C3%A9cialis%C3%A9s)
 [![Skills](https://img.shields.io/badge/commandes%20slash-36-f59e0b?style=flat-square)](#-36-commandes-slash)
 
@@ -39,8 +40,10 @@ Utiliser Google Flow à la main dans un navigateur devient vite lent dès qu'il 
   - **Générer** — Mode unitaire & **Batch (jusqu'à 10 prompts)**, glisser-déposer de références, presets rapides, niveau de réflexion NB3, format de sortie (`Auto/PNG/JPG/WebP`), caméra & éclairage.
   - **Presets** — Sauvegardez et réappliquez vos styles visuels en 1 clic.
   - **Règles** — Créez vos propres règles IA (ON/OFF, portée `all` / `generate` / `edit`, recherche, **Import/Export JSON**), injectées automatiquement dans les générations et éditions.
-  - **Compte** — Multi-comptes Google isolés, bouton **« Vérifier tous les comptes »**, suivi des crédits et **quotas par modèle avec anneaux SVG**.
+  - **Compte** — Multi-comptes Google isolés, bouton **« Vérifier tous les comptes »**, suivi des crédits, **quotas par modèle avec anneaux SVG** et **sélecteur 40 langues (RTL inclus)**.
   - **Conditions** — Conditions d'utilisation claires, adresse de support et **générateur de rapport rapide** (bug, sécurité, suggestion).
+- **Multilingue natif (40 langues + RTL)** :
+  - Sélecteur instantané dans l'en-tête et dans **Compte → Langue de l'interface**, détection automatique de la langue système, persistance `localStorage` + serveur (`settings.language`), 100 % hors-ligne et support RTL complet (`ar`, `he`, `fa`, `ur`).
 - **Édition chirurgicale Nano Banana 3** :
   - `flow_audit_pack` (grille `10×10` + objets auto-segmentés), `flow_zoom_grid` (`0.05`), capture de la pile **`V2 / History`**, diff **`Avant | Après | Différences (rouge)`** avec % de pixels modifiés hors zone.
 - **Anti-références implicites intégré (`lintPromptSpec`)** :
@@ -161,6 +164,14 @@ google-flow-antigravity-mcp/
 ├── rules/AGENTS.md               # Routage hybride & règles obligatoires du plugin
 └── tests/core.test.mjs           # Suite de tests unitaires (node --test)
 ```
+
+---
+
+## Multilingue — 40 langues supportées
+
+L'interface complète (6 onglets, modales, quotas, toasts et rapport e-mail) est **100 % localisée hors-ligne** avec changement instantané et **support RTL** (`dir="rtl"`) :
+
+`fr` Français · `en` English · `es` Español · `pt` Português · `de` Deutsch · `it` Italiano · `nl` Nederlands · `pl` Polski · `ru` Русский · `uk` Українська · `tr` Türkçe · `ar` العربية *(RTL)* · `he` עברית *(RTL)* · `fa` فارسی *(RTL)* · `ur` اردو *(RTL)* · `hi` हिन्दी · `bn` বাংলা · `pa` ਪੰਜਾਬੀ · `ta` தமிழ் · `te` తెలుగు · `th` ไทย · `vi` Tiếng Việt · `id` Bahasa Indonesia · `ms` Bahasa Melayu · `tl` Filipino · `zh-CN` 简体中文 · `zh-TW` 繁體中文 · `ja` 日本語 · `ko` 한국어 · `sv` Svenska · `da` Dansk · `no` Norsk · `fi` Suomi · `cs` Čeština · `sk` Slovenčina · `hu` Magyar · `ro` Română · `bg` Български · `el` Ελληνικά · `hr` Hrvatski
 
 ---
 

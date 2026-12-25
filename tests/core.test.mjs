@@ -735,3 +735,63 @@ test("classifyPublicErrors maps quota, captcha, credits, and policy errors clean
   const p = classifyPublicErrors(["PUBLIC_ERROR_SAFETY_BLOCK"]);
   assert.equal(p?.code, "POLICY_BLOCKED");
 });
+
+test("i18n supports exactly 40 languages with full key parity, placeholders, and RTL flags", async () => {
+  const { build } = await import("esbuild");
+  const entry = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../src/ui/i18n/index.ts");
+  const out = await build({
+    entryPoints: [entry],
+    bundle: true,
+    format: "esm",
+    platform: "node",
+    target: ["node22"],
+    write: false,
+  });
+  const tmpFile = path.join(os.tmpdir(), `gfi-i18n-test-${process.pid}.mjs`);
+  fs.writeFileSync(tmpFile, out.outputFiles[0].text, "utf8");
+  try {
+    const mod = await import(`${tmpFile}?t=${Date.now()}`);
+    const { SUPPORTED_LANGUAGES, LOCALES, resolveLanguageCode } = mod;
+    assert.equal(SUPPORTED_LANGUAGES.length, 40, "Must support exactly 40 languages");
+
+    const codes = new Set(SUPPORTED_LANGUAGES.map((l) => l.code));
+    assert.equal(codes.size, 40, "All 40 language codes must be unique");
+
+    const rtlCodes = SUPPORTED_LANGUAGES.filter((l) => l.dir === "rtl").map((l) => l.code).sort();
+    assert.deepEqual(rtlCodes, ["ar", "fa", "he", "ur"], "RTL languages must match exactly");
+
+    const extractVars = (str) =>
+      [...String(str).matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map((m) => m[1]).sort();
+
+    const refDict = LOCALES.fr;
+    const refKeys = Object.keys(refDict);
+    assert.ok(refKeys.length >= 150, `Expected >=150 keys, got ${refKeys.length}`);
+
+    for (const lang of SUPPORTED_LANGUAGES) {
+      const dict = LOCALES[lang.code];
+      assert.ok(dict, `Missing locale dictionary for ${lang.code}`);
+      for (const key of refKeys) {
+        assert.ok(
+          typeof dict[key] === "string" && dict[key].trim().length > 0,
+          `Missing or empty key "${key}" in locale "${lang.code}"`
+        );
+        const refVars = extractVars(refDict[key]);
+        const locVars = extractVars(dict[key]);
+        assert.deepEqual(
+          locVars,
+          refVars,
+          `Placeholder mismatch for "${key}" in locale "${lang.code}"`
+        );
+      }
+    }
+
+    assert.equal(resolveLanguageCode("en-US"), "en");
+    assert.equal(resolveLanguageCode("zh-Hant-HK"), "zh-TW");
+    assert.equal(resolveLanguageCode("zh-Hans"), "zh-CN");
+    assert.equal(resolveLanguageCode("nb-NO"), "no");
+    assert.equal(resolveLanguageCode("fil-PH"), "tl");
+    assert.equal(resolveLanguageCode("xx-ZZ"), "fr");
+  } finally {
+    fs.rmSync(tmpFile, { force: true });
+  }
+});

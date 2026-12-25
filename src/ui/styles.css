@@ -869,3 +869,37 @@ textarea:focus-visible {
 a.btn {
   text-decoration: none;
 }
+
+/* --- Multi-language selector & RTL --- */
+.lang-select-mini {
+  width: auto;
+  max-width: 112px;
+  padding: 3px 7px;
+  font-size: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--agy-border);
+  color: var(--agy-text);
+  cursor: pointer;
+}
+.lang-select-mini:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--agy-border-strong);
+}
+
+[dir="rtl"] .terms-list {
+  padding-left: 0;
+  padding-right: 18px;
+}
+[dir="rtl"] .toast-container {
+  right: auto;
+  left: 12px;
+}
+[dir="rtl"] .lb-prev {
+  left: auto;
+  right: 10px;
+}
+[dir="rtl"] .lb-next {
+  right: auto;
+  left: 10px;
+}

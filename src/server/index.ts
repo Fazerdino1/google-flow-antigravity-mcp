@@ -2143,6 +2143,7 @@ server.registerTool(
       defaultModel: z.string().optional(),
       defaultAspectRatio: z.enum(ASPECT_RATIOS).optional(),
       defaultResolution: z.enum(["1k", "2k"]).optional(),
+      language: z.string().min(2).max(12).optional(),
     },
     _meta: { ui: { visibility: ["app"] } },
   },
@@ -2153,6 +2154,7 @@ server.registerTool(
     if (args.defaultModel) patch.defaultModel = args.defaultModel;
     if (args.defaultAspectRatio) patch.defaultAspectRatio = args.defaultAspectRatio;
     if (args.defaultResolution) patch.defaultResolution = args.defaultResolution;
+    if (args.language !== undefined) patch.language = args.language.trim() || undefined;
     const settings = store.updateSettings(patch);
     return textResult("Paramètres enregistrés.", { settings, state: store.getState() });
   }

@@ -4,6 +4,14 @@ import {
   applyHostStyleVariables,
 } from "@modelcontextprotocol/ext-apps";
 import { z } from "zod";
+import {
+  SUPPORTED_LANGUAGES,
+  applyDomTranslations,
+  detectInitialLanguage,
+  getCurrentLanguage,
+  setLanguage,
+  t,
+} from "./i18n/index.js";
 
 interface FlowProject {
   id: string;
@@ -88,6 +96,7 @@ interface FlowState {
     defaultModel: string;
     defaultAspectRatio: string;
     defaultResolution: string;
+    language?: string;
   };
 }
 
@@ -258,7 +267,44 @@ async function handleRefFiles(files: FileList | null): Promise<void> {
   renderRefChips();
 }
 
+function populateLanguageSelects(): void {
+  const cur = getCurrentLanguage();
+  for (const id of ["header-lang-select", "set-language"]) {
+    const sel = document.getElementById(id) as HTMLSelectElement | null;
+    if (!sel) continue;
+    if (sel.options.length === 0) {
+      for (const lang of SUPPORTED_LANGUAGES) {
+        const opt = document.createElement("option");
+        opt.value = lang.code;
+        opt.textContent =
+          id === "header-lang-select"
+            ? lang.nativeName
+            : `${lang.nativeName} (${lang.code})${lang.dir === "rtl" ? " · RTL" : ""}`;
+        sel.appendChild(opt);
+      }
+    }
+    sel.value = cur;
+  }
+}
+
+async function applyLanguageChange(code: string, syncServer = true): Promise<void> {
+  const meta = setLanguage(code, true);
+  populateLanguageSelects();
+  applyDomTranslations(document);
+  if (currentState) render(currentState);
+  showToast(t("toast.langChanged", { name: meta.nativeName }), "success");
+  if (syncServer) {
+    try {
+      await app.callServerTool({
+        name: "app_update_settings",
+        arguments: { language: meta.code },
+      });
+    } catch {}
+  }
+}
+
 function populateSelects(state: FlowState): void {
+  populateLanguageSelects();
   const modelSel = $("gen-model") as HTMLSelectElement;
   if (modelSel.options.length === 0) {
     for (const m of modelsList) {
@@ -391,7 +437,7 @@ function renderPresets(state: FlowState): void {
   if (list.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = "Aucun preset enregistré.";
+    empty.textContent = t("presets.empty");
     container.appendChild(empty);
     return;
   }
@@ -416,7 +462,7 @@ function renderPresets(state: FlowState): void {
     row.className = "btn-row";
     const applyBtn = document.createElement("button");
     applyBtn.className = "btn btn-primary";
-    applyBtn.textContent = "Appliquer";
+    applyBtn.textContent = t("presets.apply");
     applyBtn.onclick = () => {
       ($("gen-model") as HTMLSelectElement).value = p.model;
       ($("gen-ratio") as HTMLSelectElement).value = p.aspectRatio;
@@ -430,7 +476,7 @@ function renderPresets(state: FlowState): void {
     };
     const delBtn = document.createElement("button");
     delBtn.className = "btn btn-danger";
-    delBtn.textContent = "Supprimer";
+    delBtn.textContent = t("presets.delete");
     delBtn.onclick = async () => {
       await app.callServerTool({
         name: "flow_delete_preset",
@@ -523,7 +569,7 @@ function renderGallery(state: FlowState): void {
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = "Aucune image ne correspond aux filtres.";
+    empty.textContent = t("gallery.empty");
     container.appendChild(empty);
     return;
   }
@@ -548,7 +594,7 @@ function renderGallery(state: FlowState): void {
     if (job.status === "running" || job.status === "queued") {
       const cancelBtn = document.createElement("button");
       cancelBtn.className = "btn btn-danger";
-      cancelBtn.textContent = "Annuler";
+      cancelBtn.textContent = t("gallery.cancel");
       cancelBtn.onclick = async () => {
         await app.callServerTool({
           name: "flow_cancel_job",
@@ -573,7 +619,7 @@ function renderGallery(state: FlowState): void {
 
       const delBtn = document.createElement("button");
       delBtn.className = "btn btn-ghost btn-danger";
-      delBtn.textContent = "Supprimer";
+      delBtn.textContent = t("gallery.delete");
       delBtn.onclick = async () => {
         const res = await app.callServerTool({
           name: "app_delete_job",
@@ -667,13 +713,13 @@ function renderGallery(state: FlowState): void {
       if (files.length > 0) {
         const openBtn = document.createElement("button");
         openBtn.className = "btn";
-        openBtn.textContent = "Ouvrir";
+        openBtn.textContent = t("gallery.open");
         openBtn.onclick = () => void openFileInPane(files[0].path);
         actions.appendChild(openBtn);
 
         const zoneBtn = document.createElement("button");
         zoneBtn.className = "btn";
-        zoneBtn.textContent = "Zone NB3";
+        zoneBtn.textContent = t("gallery.zoneNb3");
         zoneBtn.onclick = () => void openRegionModal(files[0].path);
         actions.appendChild(zoneBtn);
 
@@ -682,7 +728,7 @@ function renderGallery(state: FlowState): void {
           if (srcJob && srcJob.outputPaths.length > 0) {
             const cmpBtn = document.createElement("button");
             cmpBtn.className = "btn";
-            cmpBtn.textContent = "Comparer";
+            cmpBtn.textContent = t("gallery.compare");
             cmpBtn.onclick = () =>
               void openCompareModal(srcJob.outputPaths[0], files[0].path);
             actions.appendChild(cmpBtn);
@@ -692,7 +738,7 @@ function renderGallery(state: FlowState): void {
 
       const regenBtn = document.createElement("button");
       regenBtn.className = "btn";
-      regenBtn.textContent = "Régénérer";
+      regenBtn.textContent = t("gallery.regenerate");
       regenBtn.onclick = () => {
         ($("gen-batch") as HTMLInputElement).checked = false;
         ($("gen-prompt-label") as HTMLElement).textContent = "Prompt";
@@ -707,13 +753,13 @@ function renderGallery(state: FlowState): void {
 
       const copyPromptBtn = document.createElement("button");
       copyPromptBtn.className = "btn";
-      copyPromptBtn.textContent = "Copier prompt";
+      copyPromptBtn.textContent = t("gallery.copyPrompt");
       copyPromptBtn.onclick = async () => {
         try {
           await navigator.clipboard.writeText(job.prompt);
-          showToast("Prompt copié !", "success");
+          showToast(t("toast.copied"), "success");
         } catch {
-          showToast("Copie impossible dans ce contexte.", "error");
+          showToast(t("toast.copyFail"), "error");
         }
       };
       actions.appendChild(copyPromptBtn);
@@ -721,7 +767,7 @@ function renderGallery(state: FlowState): void {
       if (canMessage && files.length > 0) {
         const sendBtn = document.createElement("button");
         sendBtn.className = "btn";
-        sendBtn.textContent = "Envoyer au chat";
+        sendBtn.textContent = t("gallery.sendToChat");
         sendBtn.onclick = () => {
           void app.sendMessage({
             role: "user",
@@ -750,14 +796,16 @@ function render(state: FlowState): void {
 
   $("credits-badge").textContent =
     state.account.credits !== undefined
-      ? `Crédits : ${state.account.credits}`
-      : "Crédits : —";
+      ? t("header.credits", { n: state.account.credits })
+      : t("header.creditsUnknown");
 
-  $("account-status").textContent = `Statut : ${state.account.status}${
-    state.account.loginWindowOpen ? " (fenêtre ouverte)" : ""
-  }`;
+  $("account-status").textContent = t("acc.status", {
+    status: `${state.account.status}${
+      state.account.loginWindowOpen ? ` ${t("acc.windowOpen")}` : ""
+    }`,
+  });
   $("account-email").textContent = state.account.email
-    ? `Compte : ${state.account.email}`
+    ? t("acc.email", { email: state.account.email })
     : "";
   $("account-message").textContent = state.account.message || "";
 
@@ -766,10 +814,14 @@ function render(state: FlowState): void {
     .reduce((acc, j) => acc + (j.outputPaths?.length || 0), 0);
   const totalUsed = state.jobs.reduce((acc, j) => acc + (j.creditsUsed || 0), 0);
   const avg =
-    totalImgs > 0 && totalUsed > 0 ? ` · moy. ${(totalUsed / totalImgs).toFixed(2)} / img` : "";
-  $("credit-stats-summary").textContent = `Solde : ${
-    state.account.credits ?? "—"
-  } · Consommé : ${totalUsed} · Images : ${totalImgs}${avg}`;
+    totalImgs > 0 && totalUsed > 0
+      ? t("stats.avg", { avg: (totalUsed / totalImgs).toFixed(2) })
+      : "";
+  $("credit-stats-summary").textContent = `${t("stats.summary", {
+    credits: state.account.credits ?? "—",
+    used: totalUsed,
+    imgs: totalImgs,
+  })}${avg}`;
 
   populateSelects(state);
   renderAccounts(state);
@@ -798,7 +850,11 @@ function renderRules(state: FlowState): void {
     return;
   }
   const scopeLabel = (s: string) =>
-    s === "generate" ? "Génération" : s === "edit" ? "Édition" : "Toutes";
+    s === "generate"
+      ? t("rules.scopeShortGenerate")
+      : s === "edit"
+        ? t("rules.scopeShortEdit")
+        : t("rules.scopeShortAll");
   for (const r of list) {
     const card = document.createElement("article");
     card.className = `rule-card${r.enabled ? "" : " disabled"}`;
@@ -848,7 +904,7 @@ function renderRules(state: FlowState): void {
     const editBtn = document.createElement("button");
     editBtn.type = "button";
     editBtn.className = "btn";
-    editBtn.textContent = "Modifier";
+    editBtn.textContent = t("rules.edit");
     editBtn.onclick = () => {
       ($("rule-edit-id") as HTMLInputElement).value = r.id;
       ($("rule-name") as HTMLInputElement).value = r.name;
@@ -860,7 +916,7 @@ function renderRules(state: FlowState): void {
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "btn btn-danger";
-    delBtn.textContent = "Supprimer";
+    delBtn.textContent = t("rules.delete");
     delBtn.onclick = async () => {
       await app.callServerTool({
         name: "flow_delete_rule",
@@ -936,13 +992,13 @@ function renderAccounts(state: FlowState): void {
     if (isActive) {
       const badge = document.createElement("span");
       badge.className = "badge";
-      badge.textContent = "Actif";
+      badge.textContent = t("acc.active");
       actions.appendChild(badge);
     } else {
       const useBtn = document.createElement("button");
       useBtn.type = "button";
       useBtn.className = "btn";
-      useBtn.textContent = "Utiliser";
+      useBtn.textContent = t("acc.use");
       useBtn.onclick = async () => {
         const res = await app.callServerTool({
           name: "flow_switch_account",
@@ -1012,14 +1068,14 @@ function formatResetCountdown(iso?: string): string | undefined {
   const target = Date.parse(iso);
   if (!Number.isFinite(target)) return undefined;
   const diffMs = target - Date.now();
-  if (diffMs <= 0) return "Reset imminent";
+  if (diffMs <= 0) return t("usage.resetSoon");
   const totalMin = Math.ceil(diffMs / 60000);
   const days = Math.floor(totalMin / 1440);
   const hours = Math.floor((totalMin % 1440) / 60);
   const mins = totalMin % 60;
-  if (days > 0) return `Reset dans ${days}j ${hours}h`;
-  if (hours > 0) return `Reset dans ${hours}h ${mins}m`;
-  return `Reset dans ${mins}m`;
+  if (days > 0) return t("usage.resetDays", { d: days, h: hours });
+  if (hours > 0) return t("usage.resetHours", { h: hours, m: mins });
+  return t("usage.resetMins", { m: mins });
 }
 
 function createRingSvg(pct: number, tone: "healthy" | "low" | "empty" | "ok"): SVGSVGElement {
@@ -1077,7 +1133,7 @@ function buildUsageRow(
   right.className = "usage-row-right";
   const p = document.createElement("span");
   p.className = `usage-pct ${tone}`;
-  p.textContent = `${pct}% restant`;
+  p.textContent = t("usage.remaining", { pct });
   right.appendChild(p);
   if (showRing) {
     right.appendChild(createRingSvg(pct, tone));
@@ -1438,16 +1494,21 @@ $("settings-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const maxRaw = ($("set-max-credits") as HTMLInputElement).value.trim();
   const proxyRaw = ($("set-proxy") as HTMLInputElement).value.trim();
+  const language = ($("set-language") as HTMLSelectElement).value;
+  setLanguage(language, true);
+  populateLanguageSelects();
+  applyDomTranslations(document);
   const res = await app.callServerTool({
     name: "app_update_settings",
     arguments: {
       maxCredits: maxRaw === "" ? null : Number(maxRaw),
       proxyServer: proxyRaw === "" ? null : proxyRaw,
+      language,
     },
   });
   const sc = res.structuredContent as { state?: FlowState } | undefined;
   if (sc?.state) render(sc.state);
-  showNotice("Paramètres enregistrés.");
+  showNotice(t("toast.settingsSaved"));
 });
 
 $("gen-form").addEventListener("submit", async (e) => {
@@ -1849,7 +1910,7 @@ function buildSupportReport(): { subject: string; body: string; mailtoUrl: strin
 $("btn-copy-support-email").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(SUPPORT_EMAIL);
-    showToast(`E-mail copié : ${SUPPORT_EMAIL}`, "success");
+    showToast(t("toast.emailCopied", { email: SUPPORT_EMAIL }), "success");
   } catch {
     showToast(SUPPORT_EMAIL, "info");
   }
@@ -1860,9 +1921,9 @@ $("btn-copy-report").addEventListener("click", async () => {
   const fullText = `À : ${SUPPORT_EMAIL}\nObjet : ${subject}\n\n${body}`;
   try {
     await navigator.clipboard.writeText(fullText);
-    showToast("Rapport copié dans le presse-papiers !", "success");
+    showToast(t("toast.reportCopied"), "success");
   } catch {
-    showToast("Copie impossible dans ce contexte.", "error");
+    showToast(t("toast.copyFail"), "error");
   }
 });
 
@@ -1870,15 +1931,30 @@ $("report-form").addEventListener("submit", (ev) => {
   ev.preventDefault();
   const message = ($("report-message") as HTMLTextAreaElement).value.trim();
   if (!message) {
-    showToast("Décrivez d'abord votre rapport.", "error");
+    showToast(t("toast.reportEmpty"), "error");
     return;
   }
   const { mailtoUrl } = buildSupportReport();
   const link = $("link-support-mailto") as HTMLAnchorElement;
   link.href = mailtoUrl;
   window.open(mailtoUrl, "_blank", "noopener,noreferrer");
-  showToast("Ouverture du client e-mail avec votre rapport.", "success");
+  showToast(t("toast.reportOpening"), "success");
 });
+
+$("header-lang-select").addEventListener("change", (ev) => {
+  const code = (ev.target as HTMLSelectElement).value;
+  void applyLanguageChange(code, true);
+});
+
+$("set-language").addEventListener("change", (ev) => {
+  const code = (ev.target as HTMLSelectElement).value;
+  void applyLanguageChange(code, true);
+});
+
+// Initialize language BEFORE connecting
+setLanguage(detectInitialLanguage(), false);
+populateLanguageSelects();
+applyDomTranslations(document);
 
 // Connect to host
 await app.connect();

@@ -259,6 +259,7 @@ export interface FlowSettings {
   defaultAspectRatio: AspectRatio;
   defaultResolution: ImageResolution;
   defaultThinkingLevel: ThinkingLevel;
+  language?: string;
 }
 
 export interface AccountInfo {
