@@ -1,0 +1,14 @@
+{
+  "context_servers": {
+    "google-flow": {
+      "command": {
+        "path": "node",
+        "args": [
+          "./dist/server/index.js",
+          "--data-dir=~/.config/zed/google-flow-mcp"
+        ],
+        "env": {}
+      }
+    }
+  }
+}
