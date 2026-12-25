@@ -445,7 +445,9 @@ function renderPresets(state: FlowState): void {
     const card = document.createElement("article");
     card.className = "job-card";
     const title = document.createElement("div");
-    title.innerHTML = `<strong>${p.name}</strong>`;
+    const strong = document.createElement("strong");
+    strong.textContent = p.name;
+    title.appendChild(strong);
     const meta = document.createElement("div");
     meta.className = "job-meta";
     meta.textContent = `${p.model} · ${p.aspectRatio} · ${p.resolution.toUpperCase()}${
