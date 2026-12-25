@@ -1956,11 +1956,28 @@ setLanguage(detectInitialLanguage(), false);
 populateLanguageSelects();
 applyDomTranslations(document);
 
-// Connect to host
-await app.connect();
-const ctx = app.getHostContext();
-if (ctx?.theme) applyDocumentTheme(ctx.theme);
-if (ctx?.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
-if (!currentState) {
+// Connect to host (MCP App iframe or standalone local Web Studio)
+const isStandaloneWeb = window.parent === window;
+if (isStandaloneWeb) {
+  (app as unknown as {
+    callServerTool: (req: { name: string; arguments?: Record<string, unknown> }) => Promise<unknown>;
+    getHostCapabilities: () => Record<string, unknown>;
+  }).callServerTool = async ({ name, arguments: args }) => {
+    const resp = await fetch("/api/tool", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, arguments: args || {} }),
+    });
+    return resp.json();
+  };
+  (app as unknown as { getHostCapabilities: () => Record<string, unknown> }).getHostCapabilities = () => ({});
   await refreshState();
+} else {
+  await app.connect();
+  const ctx = app.getHostContext();
+  if (ctx?.theme) applyDocumentTheme(ctx.theme);
+  if (ctx?.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
+  if (!currentState) {
+    await refreshState();
+  }
 }

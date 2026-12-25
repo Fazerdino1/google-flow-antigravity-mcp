@@ -795,3 +795,43 @@ test("i18n supports exactly 40 languages with full key parity, placeholders, and
     fs.rmSync(tmpFile, { force: true });
   }
 });
+
+test("Web Studio local server serves UI HTML and dispatches /api/tool calls", async () => {
+  const { startWebStudioServer } = await import("../dist/server/web-studio.js");
+  const handlers = new Map([
+    [
+      "ping_test",
+      async (args) => ({
+        content: [{ type: "text", text: "pong" }],
+        structuredContent: { echo: args.msg },
+      }),
+    ],
+  ]);
+  const handle = await startWebStudioServer({
+    getHtml: () => "<!doctype html><title>Google Flow MCP</title>",
+    handlers,
+    preferredPort: 0,
+  });
+  try {
+    const htmlRes = await fetch(`${handle.url}/`);
+    assert.equal(htmlRes.status, 200);
+    assert.ok((await htmlRes.text()).includes("Google Flow MCP"));
+
+    const healthRes = await fetch(`${handle.url}/health`);
+    assert.equal(healthRes.status, 200);
+    const health = await healthRes.json();
+    assert.equal(health.ok, true);
+    assert.equal(health.tools, 1);
+
+    const apiRes = await fetch(`${handle.url}/api/tool`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "ping_test", arguments: { msg: "hello" } }),
+    });
+    assert.equal(apiRes.status, 200);
+    const payload = await apiRes.json();
+    assert.equal(payload.structuredContent.echo, "hello");
+  } finally {
+    await handle.close();
+  }
+});

@@ -24,6 +24,12 @@ import { FlowBrowserManager } from "./browser.js";
 import { FlowImageDriver } from "./image-driver.js";
 import { sliceSpriteSheetLocal } from "./local-image-ops.js";
 import {
+  openUrlInBrowser,
+  startWebStudioServer,
+  type ToolHandler,
+  type WebStudioHandle,
+} from "./web-studio.js";
+import {
   compileEditInstruction,
   compilePromptSpec,
   lintPromptSpec,
@@ -222,6 +228,40 @@ async function runNb3EditTool(opts: {
   }
 }
 
+const toolHandlers = new Map<string, ToolHandler>();
+const rawRegisterTool = server.registerTool.bind(server);
+(server as unknown as { registerTool: typeof server.registerTool }).registerTool = ((
+  name: string,
+  config: unknown,
+  handler: ToolHandler
+) => {
+  toolHandlers.set(name, handler);
+  return (rawRegisterTool as unknown as (n: string, c: unknown, h: ToolHandler) => unknown)(
+    name,
+    config,
+    handler
+  );
+}) as typeof server.registerTool;
+
+let webStudio: WebStudioHandle | undefined;
+async function ensureWebStudio(openBrowser = false): Promise<WebStudioHandle> {
+  if (!webStudio) {
+    const portArg = process.argv.find((a) => a.startsWith("--port="));
+    const preferredPort = portArg
+      ? Number(portArg.slice("--port=".length)) || 48910
+      : Number(process.env.GOOGLE_FLOW_STUDIO_PORT) || 48910;
+    webStudio = await startWebStudioServer({
+      getHtml: loadAppHtml,
+      handlers: toolHandlers,
+      preferredPort,
+    });
+  }
+  if (openBrowser) {
+    openUrlInBrowser(webStudio.url);
+  }
+  return webStudio;
+}
+
 // UI Resource (MCP App)
 server.registerResource(
   "google-flow-antigravity-mcp-app",
@@ -296,12 +336,16 @@ server.registerTool(
   },
   async ({ focusJobId, notice }) => {
     const state = store.getState();
+    const studio = await ensureWebStudio(true);
     return textResult(
-      notice || `Panneau Google Flow MCP prêt (${state.jobs.length} tâche(s), compte : ${state.account.status}).`,
+      notice
+        ? `${notice}\nWeb Studio : ${studio.url}`
+        : `Google Flow MCP Studio prêt sur ${studio.url} (${state.jobs.length} tâche(s), compte : ${state.account.status}).`,
       {
         state,
         focusJobId,
         notice,
+        studioUrl: studio.url,
       }
     );
   }
@@ -2239,11 +2283,19 @@ server.registerTool(
 );
 
 const shutdown = async () => {
+  if (webStudio) {
+    await webStudio.close();
+  }
   await browser.closeAll();
   process.exit(0);
 };
 process.on("SIGINT", () => void shutdown());
 process.on("SIGTERM", () => void shutdown());
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
+if (process.argv.includes("--web-ui")) {
+  const studio = await ensureWebStudio(!process.argv.includes("--no-open"));
+  console.error(`Google Flow MCP Web Studio running at ${studio.url}`);
+} else {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}
