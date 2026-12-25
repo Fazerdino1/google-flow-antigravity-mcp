@@ -1,0 +1,10 @@
+extensions:
+  google-flow:
+    name: Google Flow MCP
+    type: stdio
+    cmd: node
+    args:
+      - /CHEMIN/ABSOLU/dist/server/index.js
+      - --data-dir=~/.config/goose/google-flow-mcp
+    enabled: true
+    timeout: 300
