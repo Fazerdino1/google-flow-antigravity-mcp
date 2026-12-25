@@ -14,5 +14,5 @@ description: >-
    - `model: "Nano Banana 3"`, `aspectRatio: "1:1"`, `resolution: "2k"`, `outputFormat: "png"`, `strictSettings: true`, `thinkingLevel: "high"`.
    - Consignes explicites : grille `rows × cols` (privilégier `2×2` ou `3×3` max), **fond plat uniforme `#FF00FF`**, zéro ombre, zéro dégradé, zéro bordure/texte, contours sombres `1 px` nets, marges généreuses entre chaque sprite.
 2. Découper & détourer via `flow_slice_sheet` avec `rows`, `cols`, `targetSize` (`16`, `32` ou `64`), `chromaKey: "#FF00FF"`, `autoTrim: true`, `paddingPx: 2`, `protectInnerColor: true`, `removeInnerPureHoles: true`.
-3. Inspecter visuellement la planche source **et** `sliced_contact_sheet.png` via `read_file` (centrage, contours, trous internes percés, absence de halo magenta).
+3. Inspecter visuellement la planche source **et** `sliced_contact_sheet.png` via `Read` (centrage, contours, trous internes percés, absence de halo magenta).
 4. Livrer les chemins des tuiles PNG transparentes prêtes pour le moteur/mod.

@@ -1,8 +1,8 @@
 ---
-name: google-flow-antigravity-mcp
+name: google-flow-mcp
 description: >-
   Piloter Google Flow (flow.google.com) pour la génération et l'édition ultra
-  précise d'images Nano Banana 3 via google-flow-antigravity-mcp_studio (37 outils :
+  précise d'images Nano Banana 3 via google-flow (37 outils :
   planche contact auto, flow_audit_pack, 6 presets intégrés, promptSpec,
   références multi-rôles, éditeur NB3 avec niveau de réflexion, objets natifs,
   grille, zoom quadrillé, diff Avant/Après rouge, multi-zones et batch).
@@ -22,4 +22,4 @@ Plugin MCP dédié à la génération et à l'édition chirurgicale d'images **N
 ## Règles de sécurité
 
 - En cas de `AUTH_REQUIRED`, `NEEDS_ATTENTION` ou `CAPTCHA_OR_CHALLENGE`, s'arrêter immédiatement et inviter l'utilisateur à appeler `flow_login`.
-- Ne jamais livrer une image sans l'avoir inspectée visuellement via `read_file`.
+- Ne jamais livrer une image sans l'avoir inspectée visuellement via `Read`.

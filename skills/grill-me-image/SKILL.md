@@ -2,7 +2,7 @@
 name: grill-me-image
 description: >-
   Interview interactive étape par étape (une question à la fois via
-  ask_question) pour verrouiller chaque détail visuel d'une image (sujet,
+  AskUserQuestion) pour verrouiller chaque détail visuel d'une image (sujet,
   décor, cadrage, lumière, matières PBR, palette hex, ratio, compte/modèle)
   avant de lancer la génération Google Flow MCP avec zéro référence implicite.
   Utilisé quand l'utilisateur tape /grill-me-image.
@@ -10,7 +10,7 @@ description: >-
 
 # `/grill-me-image` — Interview Direction Artistique Pas-à-Pas
 
-Avant toute génération sur **`google-flow-antigravity-mcp_studio`**, mène un entretien rapide et précis **une question à la fois** via `ask_question` (en proposant toujours une option `(Recommended)` en premier).
+Avant toute génération sur **`google-flow`**, mène un entretien rapide et précis **une question à la fois** via `AskUserQuestion` (en proposant toujours une option `(Recommended)` en premier).
 
 ## Procédure
 1. **Pré-contrôle silencieux** (avant la 1re question) :
@@ -24,4 +24,4 @@ Avant toute génération sur **`google-flow-antigravity-mcp_studio`**, mène un 
 3. **Validation dry-run** :
    - Compiler et vérifier le brief via `flow_validate_prompt` (zéro contradiction, zéro référence implicite, règles actives affichées).
 4. **Exécution** :
-   - Lancer `flow_generate_image` (ou `/planimage` si demandé), inspecter `contact_sheet.png` via `read_file`, auditer (`flow_audit_pack` + zooms `0.05`), corriger via `flow_edit_image` si nécessaire (`autoCompare: true`), puis appeler `open_studio`.
+   - Lancer `flow_generate_image` (ou `/planimage` si demandé), inspecter `contact_sheet.png` via `Read`, auditer (`flow_audit_pack` + zooms `0.05`), corriger via `flow_edit_image` si nécessaire (`autoCompare: true`), puis appeler `open_studio`.

@@ -10,5 +10,5 @@ description: >-
 
 1. Demander ou confirmer le **format cible** (`16:9` miniature, `9:16` vertical, `21:9` bannière) et le **texte exact** (`textOverlay`, ou sans texte).
 2. Recadrer (`flow_crop_image`) ou composer une variante dédiée (`flow_edit_image` / `flow_generate_image` avec `aspectRatio` cible, `outputFormat: "png"`, `resolution: "2k"`).
-3. Inspecter visuellement via `read_file` : orthographe exacte du texte, contraste, lisibilité en petit format, équilibre visuel et absence de découpe sur le visage/sujet principal.
+3. Inspecter visuellement via `Read` : orthographe exacte du texte, contraste, lisibilité en petit format, équilibre visuel et absence de découpe sur le visage/sujet principal.
 4. Appeler `open_studio({ focusJobId })` et livrer le fichier final.

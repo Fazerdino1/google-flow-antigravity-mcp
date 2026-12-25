@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "google-flow": {
+      "command": "node",
+      "args": [
+        "./dist/server/index.js",
+        "--data-dir=~/.claude/google-flow-mcp"
+      ]
+    }
+  }
+}

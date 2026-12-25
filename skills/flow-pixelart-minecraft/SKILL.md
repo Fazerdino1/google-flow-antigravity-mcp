@@ -26,4 +26,4 @@ description: >-
   - `removeInnerPureHoles: true` (perce les anneaux de câbles et trous d'engrenages).
 
 ## 3. Contrôle visuel
-- Lire `sliced_contact_sheet.png` avec `read_file`. Vérifier : centrage uniforme, trous percés, couleurs internes préservées, zéro halo rose, zéro tuile hors-sujet.
+- Lire `sliced_contact_sheet.png` avec `Read`. Vérifier : centrage uniforme, trous percés, couleurs internes préservées, zéro halo rose, zéro tuile hors-sujet.

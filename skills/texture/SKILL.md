@@ -10,5 +10,5 @@ description: >-
 
 1. Vérifier `flow_model_quotas` (`aspectRatio: "1:1"`, `resolution: "2k"`, `outputFormat: "png"`, `strictSettings: true`, `thinkingLevel: "high"`).
 2. Rédiger un `promptSpec` explicite imposant : **vue orthographique 90° de dessus**, **éclairage plat totalement uniforme (zéro ombre directionnelle, zéro vignettage, zéro hotspot)**, **raccordable sans couture (`seamless tileable`)**, grain/micro-relief homogène.
-3. Inspecter visuellement via `read_file` (bords, uniformité de la lumière, absence de défaut central ou de texte).
+3. Inspecter visuellement via `Read` (bords, uniformité de la lumière, absence de défaut central ou de texte).
 4. Livrer le chemin PNG prêt à importer dans Blender, Godot ou Minecraft.

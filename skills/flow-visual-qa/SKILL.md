@@ -8,7 +8,7 @@ description: >-
 
 # Audit Qualité Visuel (QA) — Google Flow MCP
 
-## Checklist en 5 points (à exécuter via `read_file` avant toute livraison)
+## Checklist en 5 points (à exécuter via `Read` avant toute livraison)
 1. **Physique & gravité** : aucun objet flottant illogique, appuis au sol crédibles, ombres et reflets cohérents.
 2. **Anatomie & détails** : mains, doigts, yeux, visage, membres, boucles et symétrie corrects.
 3. **Fidélité stricte au brief** : design exact demandé (ex. jeu vidéo vs film), nombre d'éléments, style et palette.

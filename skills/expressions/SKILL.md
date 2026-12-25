@@ -13,4 +13,4 @@ description: >-
 2. Générer une grille **3×2** (6 portraits buste/visage identiques, même cadrage, même éclairage studio neutre `#1B2433` → `#2E3B4E`) :
    - **Sourire confiant asymétrique**, **Détermination intense**, **Surprise**, **Colère contenue**, **Rire ouvert** (dents stylisées blanches, langue douce), **Sérieux / contemplatif**.
 3. Décrire **100 % visuellement** le personnage (proportions, yeux, couleur hex, textures, zéro référence implicite).
-4. Inspecter visuellement la planche via `read_file` et vérifier la cohérence stricte du visage entre les 6 cases. Corriger toute case incohérente via `flow_edit_image` (`autoCompare: true`).
+4. Inspecter visuellement la planche via `Read` et vérifier la cohérence stricte du visage entre les 6 cases. Corriger toute case incohérente via `flow_edit_image` (`autoCompare: true`).

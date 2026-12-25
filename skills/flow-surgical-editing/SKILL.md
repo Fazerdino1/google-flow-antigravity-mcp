@@ -22,5 +22,5 @@ Utilisez ce skill pour **modifier une partie précise** d'une image existante sa
    - `changeOnly` : description stricte de ce qui change,
    - `preserveList` : liste de tout ce qui ne doit **pas** bouger,
    - `thinkingLevel: "high"`, `keepOriginalAspect: true`, `autoCompare: true`, `wait: true`.
-4. **Contrôle obligatoire** : inspecter la nouvelle image **et** la planche `Avant | Après | Différences (rouge)` via `read_file`. Vérifier que `% hors zone` reste très faible (`< 3%`).
+4. **Contrôle obligatoire** : inspecter la nouvelle image **et** la planche `Avant | Après | Différences (rouge)` via `Read`. Vérifier que `% hors zone` reste très faible (`< 3%`).
 5. **Multi-zones** : pour 2 à 6 zones indépendantes à la suite, utiliser `flow_multi_edit`.

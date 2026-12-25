@@ -11,14 +11,14 @@ description: >-
 
 # `/planimage` — Plan Complet pour Génération d'Image
 
-Tu dois produire un **plan complet et approuvable** avant de lancer toute génération sur Google Flow MCP (`google-flow-antigravity-mcp_studio`). **Ne génère aucune image tant que l'utilisateur n'a pas validé le plan.**
+Tu dois produire un **plan complet et approuvable** avant de lancer toute génération sur Google Flow MCP (`google-flow`). **Ne génère aucune image tant que l'utilisateur n'a pas validé le plan.**
 
 ## Procédure obligatoire
 
 1. **Vérifier le contexte & les règles actives** :
    - Appeler `flow_list_rules` (règles utilisateur actives à respecter impérativement).
    - Appeler `flow_model_quotas` et `flow_list_accounts` si pertinent pour vérifier quel modèle/compte est disponible (`Nano Banana 3`, `NB 2.1`, `Compte 2`, etc.).
-   - Si le brief utilisateur contient des zones floues (décor, cadrage, rendu, style, texte ou format), poser **une question ciblée à la fois** via `ask_question` avec une recommandation claire.
+   - Si le brief utilisateur contient des zones floues (décor, cadrage, rendu, style, texte ou format), poser **une question ciblée à la fois** via `AskUserQuestion` avec une recommandation claire.
 
 2. **Créer un artefact plan (`image_plan.md`)** contenant :
    - **Objectif & périmètre** : sujet exact, ratio (`16:9`, `1:1`, etc.), résolution (`2k`), format (`png`), modèle, `thinkingLevel`.

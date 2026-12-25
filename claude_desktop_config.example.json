@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "google-flow": {
+      "command": "node",
+      "args": [
+        "/CHEMIN/ABSOLU/VERS/google-flow-claude-mcp/dist/server/index.js",
+        "--data-dir=/CHEMIN/ABSOLU/VERS/.claude/google-flow-mcp"
+      ]
+    }
+  }
+}
