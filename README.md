@@ -94,7 +94,7 @@ npm run studio
 
 | Plateforme | Branche |
 | :--- | :--- |
-| **Antigravity (AGY)** | [`main`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/main) |
+| **Antigravity (AGY)** | [`antigravity`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/antigravity) |
 | **OpenAI Codex (CLI & App)** | [`codex`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/codex) |
 | **Claude Code (CLI & Desktop)** | [`claude-code`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/claude-code) |
 | **OpenCode** | [`opencode`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/opencode) *(branche actuelle)* |
