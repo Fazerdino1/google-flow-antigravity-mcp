@@ -1,0 +1,12 @@
+---
+description: Règles obligatoires Google Flow MCP (Nano Banana 3, audit visuel, zéro référence implicite)
+alwaysApply: true
+---
+
+# Google Flow MCP — Règles Cursor
+
+- Utilisez le serveur MCP `google-flow` pour toute génération/édition Google Flow.
+- **Zéro référence implicite** : décrivez toujours les proportions, géométries, couleurs hex, matières PBR, éclairage et cadrage.
+- **Audit visuel obligatoire** avant livraison (`flow_audit_pack` + `flow_zoom_grid` + retouche `flow_edit_image` avec `autoCompare: true`).
+- En cas de `AUTH_REQUIRED`, 2FA ou CAPTCHA, demandez à l'utilisateur d'appeler `flow_login` sans jamais contourner la protection.
+- Web Studio local (40 langues) : `open_studio` ou `npm run studio` (`http://127.0.0.1:48910`).
