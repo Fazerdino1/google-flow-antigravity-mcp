@@ -1,6 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
-import sharp, { type OverlayOptions } from "sharp";
+import type { OverlayOptions } from "sharp";
+
+type SharpFn = typeof import("sharp").default;
+let _sharp: SharpFn | undefined;
+async function getSharp(): Promise<SharpFn> {
+  if (!_sharp) {
+    _sharp = (await import("sharp")).default;
+  }
+  return _sharp;
+}
 import type { EditRegion } from "./types.js";
 
 function parseHexRgb(hex: string): { r: number; g: number; b: number } {
@@ -31,6 +40,7 @@ export async function convertImageFormatLocal(
   buf: Buffer,
   targetFormat: "png" | "webp" | "jpg"
 ): Promise<{ buffer: Buffer; mime: string; ext: string }> {
+  const sharp = await getSharp();
   const pipeline = sharp(buf);
   if (targetFormat === "png") {
     return {
@@ -58,6 +68,7 @@ export async function makeGridOverlayLocal(
   outDir: string,
   step = 0.1
 ): Promise<{ outputPath: string; step: number; width: number; height: number }> {
+  const sharp = await getSharp();
   const safeStep = Math.max(0.05, Math.min(0.5, Number(step) || 0.1));
   const meta = await sharp(sourceImagePath).metadata();
   const w = meta.width || 1024;
@@ -120,6 +131,7 @@ export async function makeZoomGridLocal(
   width: number;
   height: number;
 }> {
+  const sharp = await getSharp();
   const safeStep = Math.max(0.01, Math.min(0.25, Number(step) || 0.05));
   const rx = Math.max(0, Math.min(0.95, region.x));
   const ry = Math.max(0, Math.min(0.95, region.y));
@@ -208,6 +220,7 @@ export async function compareImagesLocal(
   width: number;
   height: number;
 }> {
+  const sharp = await getSharp();
   const bMeta = await sharp(beforePath).metadata();
   const aMeta = await sharp(afterPath).metadata();
   const srcW = Math.min(bMeta.width || 720, aMeta.width || 720);
@@ -328,6 +341,7 @@ export async function makeContactSheetLocal(
   outDir: string,
   fileName = "contact_sheet.png"
 ): Promise<string | undefined> {
+  const sharp = await getSharp();
   const valid = imagePaths.filter((p) => fs.existsSync(p)).slice(0, 16);
   if (valid.length < 2) return undefined;
 
@@ -403,6 +417,7 @@ export async function sliceSpriteSheetLocal(opts: {
   cols: number;
   targetSize?: number;
 }> {
+  const sharp = await getSharp();
   const rows = Math.max(1, Math.min(16, Math.round(opts.rows)));
   const cols = Math.max(1, Math.min(16, Math.round(opts.cols)));
   const tol = Math.max(0, Math.min(180, opts.tolerance ?? 55));
