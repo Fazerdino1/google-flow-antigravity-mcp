@@ -176,6 +176,10 @@ export function compileEditInstruction(input: {
   return parts.join(". ").trim();
 }
 
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export function lintPromptSpec(input: {
   prompt?: string;
   spec?: PromptSpec;
@@ -192,7 +196,7 @@ export function lintPromptSpec(input: {
     .join(" ")
     .toLowerCase();
 
-  // Check for implicit cultural/artwork references without visual breakdown
+  // Check for implicit cultural/artwork references sentence-by-sentence
   const implicitPatterns: Array<{ re: RegExp; label: string }> = [
     { re: /\binspired\s+by\b/i, label: "inspired by" },
     { re: /\binspir[eé]\s+(de|du|d'|par)\b/i, label: "inspiré de" },
@@ -201,17 +205,23 @@ export function lintPromptSpec(input: {
     { re: /\bfa[cç]on\b/i, label: "façon" },
     { re: /\b[aà]\s+la\s+[a-z0-9]/i, label: "à la ..." },
   ];
-  const hasExplicitVisualDetail =
-    /#[0-9a-f]{3,6}\b/i.test(positiveBlob) ||
-    /\b(heads?\s+tall|proportions?|pbr|subsurface|matte|glossy|satin|tapered|cobalt|crimson|emerald|mm\s+lens)\b/i.test(
-      positiveBlob
-    ) ||
-    (input.spec?.designRules?.length ?? 0) >= 3;
+  const visualTermsRe =
+    /\b(heads?\s+tall|proportions?|pbr|subsurface|matte|glossy|satin|tapered|brushwork|lighting|quills?|silhouette)\b/i;
+  const designRulesBlob = (input.spec?.designRules ?? []).join(" ").toLowerCase();
+  const designRulesRich =
+    (input.spec?.designRules?.length ?? 0) >= 3 &&
+    /#[0-9a-f]{3,6}\b/i.test(designRulesBlob) &&
+    visualTermsRe.test(designRulesBlob);
 
-  for (const pat of implicitPatterns) {
-    if (pat.re.test(positiveBlob) && !hasExplicitVisualDetail) {
+  const sentences = positiveBlob.split(/[.!?\n;]+/).map((s) => s.trim()).filter(Boolean);
+  for (const sentence of sentences) {
+    const matched = implicitPatterns.find((p) => p.re.test(sentence));
+    if (!matched) continue;
+    const sentenceHasVisualSpec =
+      /#[0-9a-f]{3,6}\b/i.test(sentence) && visualTermsRe.test(sentence);
+    if (!sentenceHasVisualSpec && !designRulesRich) {
       warnings.push(
-        `Référence implicite détectée ("${pat.label}") sans détails visuels complets : les modèles image n'ont pas accès à internet. Décrivez explicitement proportions, formes, couleurs (hex) et matières PBR.`
+        `Référence implicite détectée ("${matched.label}") sans détails visuels complets : les modèles image n'ont pas accès à internet. Décrivez explicitement proportions, formes, couleurs (hex) et matières PBR.`
       );
       break;
     }
@@ -223,12 +233,15 @@ export function lintPromptSpec(input: {
   if (negatives.length === 0) return warnings;
 
   for (const neg of negatives) {
-    // Flag direct keyword collision (skip compound phrases like "no X")
+    // Flag direct keyword collision using whole-word boundaries (avoids "text" matching "texture"/"context")
     const cleaned = neg.replace(/^(no|without|avoid)\s+/i, "").trim();
-    if (cleaned.length >= 4 && positiveBlob.includes(cleaned)) {
-      warnings.push(
-        `Contradiction détectée dans le brief : "${cleaned}" apparaît à la fois dans la description positive et dans negativeConstraints.`
-      );
+    if (cleaned.length >= 4) {
+      const wordRe = new RegExp(`\\b${escapeRegExp(cleaned)}\\b`, "i");
+      if (wordRe.test(positiveBlob)) {
+        warnings.push(
+          `Contradiction détectée dans le brief : "${cleaned}" apparaît à la fois dans la description positive et dans negativeConstraints.`
+        );
+      }
     }
   }
   return warnings;
