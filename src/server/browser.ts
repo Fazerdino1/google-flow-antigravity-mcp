@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { chromium, type BrowserContext, type Page } from "playwright-core";
+import type { BrowserContext, Page } from "playwright-core";
 import {
   FLOW_APP_URL,
   FLOW_BASE_URL,
@@ -14,8 +14,23 @@ import type { FlowStore } from "./store.js";
 import { parseProjectIdFromUrl } from "./store.js";
 
 const DEFAULT_IDLE_TIMEOUT_MS = 5 * 60 * 1000;
-const FALLBACK_USER_AGENT =
-  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36";
+
+export function getDefaultUserAgent(platform: NodeJS.Platform = process.platform): string {
+  if (platform === "darwin") {
+    return "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36";
+  }
+  if (platform === "win32") {
+    return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36";
+  }
+  return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36";
+}
+
+const FALLBACK_USER_AGENT = getDefaultUserAgent();
+
+async function getChromium() {
+  const pw = await import("playwright-core");
+  return pw.chromium;
+}
 
 function isPidAlive(pid: number): boolean {
   if (!Number.isInteger(pid) || pid <= 0) return false;
@@ -65,17 +80,47 @@ export function findChromiumExecutable(): string | undefined {
   const envPath = process.env.CHROME_PATH || process.env.CHROMIUM_PATH;
   if (envPath && fs.existsSync(envPath)) return envPath;
 
-  const systemCandidates = [
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-    "/snap/bin/chromium",
-  ];
+  const platform = process.platform;
+  const systemCandidates: string[] = [];
+
+  if (platform === "darwin") {
+    systemCandidates.push(
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "/Applications/Chromium.app/Contents/MacOS/Chromium",
+      "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+      path.join(os.homedir(), "Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    );
+  } else if (platform === "win32") {
+    const programFiles = process.env["ProgramFiles"] || "C:\\Program Files";
+    const programFilesX86 = process.env["ProgramFiles(x86)"] || "C:\\Program Files (x86)";
+    const localAppData = process.env["LOCALAPPDATA"] || path.join(os.homedir(), "AppData", "Local");
+    systemCandidates.push(
+      path.join(programFiles, "Google", "Chrome", "Application", "chrome.exe"),
+      path.join(programFilesX86, "Google", "Chrome", "Application", "chrome.exe"),
+      path.join(localAppData, "Google", "Chrome", "Application", "chrome.exe"),
+      path.join(programFiles, "Microsoft", "Edge", "Application", "msedge.exe"),
+      path.join(programFilesX86, "Microsoft", "Edge", "Application", "msedge.exe")
+    );
+  } else {
+    systemCandidates.push(
+      "/usr/bin/google-chrome",
+      "/usr/bin/chromium",
+      "/usr/bin/chromium-browser",
+      "/snap/bin/chromium"
+    );
+  }
+
   for (const candidate of systemCandidates) {
     if (fs.existsSync(candidate)) return candidate;
   }
 
-  const pwCache = path.join(os.homedir(), ".cache", "ms-playwright");
+  const pwCache =
+    platform === "darwin"
+      ? path.join(os.homedir(), "Library", "Caches", "ms-playwright")
+      : platform === "win32"
+        ? path.join(process.env["LOCALAPPDATA"] || path.join(os.homedir(), "AppData", "Local"), "ms-playwright")
+        : path.join(os.homedir(), ".cache", "ms-playwright");
+
   if (fs.existsSync(pwCache)) {
     const entries = fs
       .readdirSync(pwCache)
@@ -83,10 +128,22 @@ export function findChromiumExecutable(): string | undefined {
       .sort()
       .reverse();
     for (const dir of entries) {
-      const candidates = [
-        path.join(pwCache, dir, "chrome-linux64", "chrome"),
-        path.join(pwCache, dir, "chrome-linux", "chrome"),
-      ];
+      const candidates =
+        platform === "darwin"
+          ? [
+              path.join(pwCache, dir, "chrome-mac-arm64", "Google Chrome for Testing.app", "Contents", "MacOS", "Google Chrome for Testing"),
+              path.join(pwCache, dir, "chrome-mac-x64", "Google Chrome for Testing.app", "Contents", "MacOS", "Google Chrome for Testing"),
+              path.join(pwCache, dir, "chrome-mac", "Chromium.app", "Contents", "MacOS", "Chromium"),
+            ]
+          : platform === "win32"
+            ? [
+                path.join(pwCache, dir, "chrome-win64", "chrome.exe"),
+                path.join(pwCache, dir, "chrome-win", "chrome.exe"),
+              ]
+            : [
+                path.join(pwCache, dir, "chrome-linux64", "chrome"),
+                path.join(pwCache, dir, "chrome-linux", "chrome"),
+              ];
       for (const bin of candidates) {
         if (fs.existsSync(bin)) return bin;
       }
@@ -366,6 +423,7 @@ export class FlowBrowserManager {
     const proxyServer = resolveProxyServer(this.store.getState().settings.proxyServer);
 
     try {
+      const chromium = await getChromium();
       const ctx = await chromium.launchPersistentContext(this.store.profileDir, {
         headless: false,
         executablePath,
@@ -419,6 +477,7 @@ export class FlowBrowserManager {
       const proxyServer = resolveProxyServer(this.store.getState().settings.proxyServer);
 
       try {
+        const chromium = await getChromium();
         this.headlessContext = await chromium.launchPersistentContext(
           this.store.profileDir,
           {
