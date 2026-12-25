@@ -12,7 +12,8 @@
     "studio": "node dist/server/index.js --web-ui",
     "install:claude-code": "node scripts/install-claude.mjs --cli",
     "install:claude-desktop": "node scripts/install-claude.mjs --desktop",
-    "install:all": "node scripts/install-claude.mjs --all"
+    "install:all": "node scripts/install-claude.mjs --all",
+    "docs:i18n": "node scripts/generate-readmes.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^1.0.0",
