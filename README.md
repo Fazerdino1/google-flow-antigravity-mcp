@@ -185,6 +185,17 @@ L'interface complète (6 onglets, modales, quotas, toasts et rapport e-mail) est
 
 ---
 
+## Autres plateformes (branches dédiées)
+
+| Plateforme | Branche | Inclus |
+| :--- | :--- | :--- |
+| **Antigravity (AGY)** | [`main`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/main) *(branche actuelle)* | Plugin AGY natif, panneau latéral MCP App, 40 langues, 16 agents, 36 skills |
+| **OpenAI Codex (CLI & App)** | [`codex`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/codex) | `.codex/config.toml`, `.agents/skills/` (36), `.codex/agents/` (16), `AGENTS.md`, `install:codex`, Web Studio 40 langues |
+| **Claude Code (CLI & Desktop)** | [`claude-code`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/claude-code) | `.claude-plugin/`, `.mcp.json`, `claude_desktop_config.example.json`, `CLAUDE.md`, `install:all`, Web Studio 40 langues |
+| **OpenCode** | [`opencode`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/opencode) | `opencode.json`, `.opencode/agents/` (16), `.opencode/commands/` (29), `.opencode/skills/` (36), `install:opencode`, Web Studio 40 langues |
+
+---
+
 ## Conditions d'utilisation & Rapport
 
 ### Conditions d'utilisation (résumé)
