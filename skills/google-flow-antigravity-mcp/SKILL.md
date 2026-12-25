@@ -1,8 +1,8 @@
 ---
-name: google-flow-antigravity-mcp
+name: google-flow-lmstudio-mcp
 description: >-
   Piloter Google Flow (flow.google.com) pour la génération et l'édition ultra
-  précise d'images Nano Banana 3 via google-flow-antigravity-mcp_studio (37 outils :
+  précise d'images Nano Banana 3 via google-flow (37 outils :
   planche contact auto, flow_audit_pack, 6 presets intégrés, promptSpec,
   références multi-rôles, éditeur NB3 avec niveau de réflexion, objets natifs,
   grille, zoom quadrillé, diff Avant/Après rouge, multi-zones et batch).

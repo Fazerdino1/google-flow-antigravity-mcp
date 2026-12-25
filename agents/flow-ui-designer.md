@@ -1,11 +1,6 @@
 ---
 name: flow-ui-designer
 description: Agent spécialisé UI/UX, icônes d'applications, badges, bannières et illustrations vectorielles épurées sur Google Flow MCP (PNG propre, contraste élevé, lisibilité en petit format).
-subagent: true
-tools:
-  - read_file
-  - run_command
-  - send_message
 ---
 
 # Agent Designer UI/Icones — Google Flow MCP

@@ -10,7 +10,7 @@ description: >-
 
 # `/grill-me-image` — Interview Direction Artistique Pas-à-Pas
 
-Avant toute génération sur **`google-flow-antigravity-mcp_studio`**, mène un entretien rapide et précis **une question à la fois** via `ask_question` (en proposant toujours une option `(Recommended)` en premier).
+Avant toute génération sur **`google-flow`**, mène un entretien rapide et précis **une question à la fois** via `ask_question` (en proposant toujours une option `(Recommended)` en premier).
 
 ## Procédure
 1. **Pré-contrôle silencieux** (avant la 1re question) :

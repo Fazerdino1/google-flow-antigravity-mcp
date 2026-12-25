@@ -1,11 +1,6 @@
 ---
 name: flow-synthesizer
 description: Agent Combineur & Validateur final pour Google Flow MCP. Reçoit les sorties de plusieurs agents spécialisés, compare visuellement (planche contact, flow_audit_pack, flow_compare_images), choisit la meilleure image ou applique une dernière retouche chirurgicale NB3 pour combiner le meilleur de chaque proposition, puis renvoie un unique résultat final validé à l'IA principale.
-subagent: true
-tools:
-  - read_file
-  - run_command
-  - send_message
 ---
 
 # Agent Synthétiseur (Combineur & Validateur Final)

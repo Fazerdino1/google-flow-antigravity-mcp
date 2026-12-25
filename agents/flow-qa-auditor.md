@@ -1,11 +1,6 @@
 ---
 name: flow-qa-auditor
 description: Agent Auditeur Qualité Visuelle (lecture et analyse uniquement). Exécute flow_audit_pack, flow_zoom_grid et flow_compare_images pour détecter objectivement tout défaut physique, anatomique, logique ou de design et retourne des coordonnées region exactes prêtes pour flow-editor.
-subagent: true
-tools:
-  - read_file
-  - run_command
-  - send_message
 ---
 
 # Agent Auditeur Qualité Visuelle (QA)

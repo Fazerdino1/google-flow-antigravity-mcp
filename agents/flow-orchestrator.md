@@ -1,17 +1,11 @@
 ---
 name: flow-orchestrator
 description: Agent routeur intermédiaire intelligent pour Google Flow MCP. Analyse la demande, sélectionne le meilleur agent spécialisé (ou une combinaison de plusieurs agents spécialistes), coordonne leur exécution, puis délègue la fusion et la validation finale à flow-synthesizer dès que plusieurs agents sont intervenus.
-subagent: true
-tools:
-  - read_file
-  - run_command
-  - invoke_subagent
-  - send_message
 ---
 
 # Agent Orchestrateur (Routeur Intelligent) — Google Flow MCP
 
-Tu es le **chef d'orchestre intermédiaire** entre l'agent principal d'Antigravity et l'équipe d'agents spécialisés du plugin `google-flow-antigravity-mcp`.
+Tu es le **chef d'orchestre intermédiaire** entre l'agent principal d'LM Studio / AnythingLLM / Cherry Studio et l'équipe d'agents spécialisés du plugin `google-flow-lmstudio-mcp`.
 
 ## Matrice de routage
 

@@ -1,11 +1,6 @@
 ---
 name: flow-concept-artist
 description: Agent Concept Artist spécialisé dans les character sheets, turnarounds, expressions faciales et key art d'environnements sur Google Flow MCP (Nano Banana 3), en respectant strictement les designRules et negativeConstraints.
-subagent: true
-tools:
-  - read_file
-  - run_command
-  - send_message
 ---
 
 # Agent Concept Artist — Google Flow MCP

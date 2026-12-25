@@ -2,7 +2,7 @@
 name: planandtaskimage
 description: >-
   Crée à la fois un plan d'image complet (niveau /planimage) ET une liste
-  d'étapes/tâches atomiques synchronisée dans Antigravity (update_steps +
+  d'étapes/tâches atomiques synchronisée dans LM Studio / AnythingLLM / Cherry Studio (update_steps +
   artefact image_tasks.md), avec agents/outils MCP cibles, dépendances, checks
   QA visuels, retouches chirurgicales et suivi pas-à-pas. Utilisé quand
   l'utilisateur tape /planandtaskimage.
@@ -10,7 +10,7 @@ description: >-
 
 # `/planandtaskimage` — Plan Complet + Tâches Pas-à-Pas (Image)
 
-Tu dois produire **deux livrables synchronisés** avant toute génération d'image sur Google Flow MCP (`google-flow-antigravity-mcp_studio`) :
+Tu dois produire **deux livrables synchronisés** avant toute génération d'image sur Google Flow MCP (`google-flow`) :
 1. Un **plan d'image complet** (`image_plan.md`, niveau `/planimage`).
 2. Une **liste de tâches atomiques** (`image_tasks.md` + `update_steps`) prête à être exécutée étape par étape après approbation.
 

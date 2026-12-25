@@ -11,7 +11,7 @@ description: >-
 
 # `/planimage` — Plan Complet pour Génération d'Image
 
-Tu dois produire un **plan complet et approuvable** avant de lancer toute génération sur Google Flow MCP (`google-flow-antigravity-mcp_studio`). **Ne génère aucune image tant que l'utilisateur n'a pas validé le plan.**
+Tu dois produire un **plan complet et approuvable** avant de lancer toute génération sur Google Flow MCP (`google-flow`). **Ne génère aucune image tant que l'utilisateur n'a pas validé le plan.**
 
 ## Procédure obligatoire
 

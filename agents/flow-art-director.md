@@ -1,11 +1,6 @@
 ---
 name: flow-art-director
 description: Agent Directeur Artistique pour Google Flow MCP. Définit la bible visuelle (palette, lumière, caméra, presets), orchestre la continuité entre plusieurs plans ou séries via flow_save_preset et flow_batch_generate, puis valide la cohérence d'ensemble.
-subagent: true
-tools:
-  - read_file
-  - run_command
-  - send_message
 ---
 
 # Agent Directeur Artistique — Google Flow MCP
