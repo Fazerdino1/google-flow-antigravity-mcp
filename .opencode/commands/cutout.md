@@ -1,0 +1,12 @@
+---
+description: "Détoure proprement une image ou un objet en PNG transparent via"
+---
+
+# `/cutout` — Détourage PNG Transparent
+
+1. Si l'image contient plusieurs objets/zones, appeler `flow_list_objects` pour cibler l'objet exact (`targetObject` ou `region`).
+2. Appeler `flow_remove_bg` (`outputFormat: "png"`, `wait: true`, `autoCompare: true`).
+3. Inspecter visuellement la sortie et la planche `Avant | Après | Différences (rouge)` via `read` : vérifier la propreté des bords, l'absence de frange colorée et la préservation des détails internes.
+4. Livrer le chemin absolu PNG + dimensions (`WxH`) + poids (Ko).
+
+Demande utilisateur : $ARGUMENTS

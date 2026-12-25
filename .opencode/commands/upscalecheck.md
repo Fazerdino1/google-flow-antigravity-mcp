@@ -1,0 +1,11 @@
+---
+description: "Vérifie la résolution réelle, netteté, ratio et compression d'une ou"
+---
+
+# `/upscalecheck` — Contrôle Résolution & Qualité Technique
+
+1. Pour chaque image cible, lire les métadonnées réelles (`width × height`, format, poids en Ko/Mo, ratio exact) via `sharp` / `file` en `bash`.
+2. Inspecter visuellement un zoom 1:1 (`flow_zoom_grid` ou `read`) pour détecter : flou de mise à l'échelle, artefacts JPEG, bruit excessif, franges de couleur ou ratio étiré.
+3. Retourner un tableau clair (`OK` / `WARN` / `FAIL`) avec recommandations concrètes (régénérer en `2k` `png`, fusionner un patch local sans perte, etc.).
+
+Demande utilisateur : $ARGUMENTS
