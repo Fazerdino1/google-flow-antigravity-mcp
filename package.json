@@ -8,6 +8,7 @@
     "build:ui": "node src/ui/build.mjs",
     "build": "npm run build:server && npm run build:ui",
     "start": "node dist/server/index.js",
+    "docs:i18n": "node scripts/generate-readmes.mjs",
     "test": "node --test tests/core.test.mjs"
   },
   "dependencies": {
