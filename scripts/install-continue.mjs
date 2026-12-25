@@ -1,0 +1,13 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distIndex = path.resolve(__dirname, "../dist/server/index.js");
+const dataDir = path.join(os.homedir(), ".continue", "google-flow-mcp");
+const dstYaml = path.join(os.homedir(), ".continue", "mcpServers", "google-flow.yaml");
+fs.mkdirSync(dataDir, { recursive: true });
+fs.mkdirSync(path.dirname(dstYaml), { recursive: true });
+fs.writeFileSync(dstYaml, `name: Google Flow MCP\nversion: 2.6.0\nschema: v1\nmcpServers:\n  - name: google-flow\n    command: node\n    args:\n      - ${JSON.stringify(distIndex)}\n      - ${JSON.stringify("--data-dir=" + dataDir)}\n`);
+console.log("✔ Continue.dev configuré dans " + dstYaml);
+console.log("→ Web Studio local (40 langues) : npm run studio");

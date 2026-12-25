@@ -1,0 +1,9 @@
+name: Google Flow MCP
+version: 2.6.0
+schema: v1
+mcpServers:
+  - name: google-flow
+    command: node
+    args:
+      - ./dist/server/index.js
+      - --data-dir=~/.continue/google-flow-mcp

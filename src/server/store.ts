@@ -33,13 +33,7 @@ import {
 const MAX_JOBS = 200;
 
 function defaultDataDir(): string {
-  return path.join(
-    os.homedir(),
-    ".gemini",
-    "antigravity",
-    "plugin_data",
-    "google-flow-antigravity-mcp"
-  );
+  return path.join(os.homedir(), ".continue", "google-flow-mcp");
 }
 
 export function isGenericProjectName(name: string | undefined): boolean {
