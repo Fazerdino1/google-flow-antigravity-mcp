@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "google-flow": {
+      "command": "node",
+      "args": [
+        "./dist/server/index.js",
+        "--data-dir=~/.kiro/google-flow-mcp"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "flow_status",
+        "flow_model_quotas",
+        "flow_list_rules",
+        "open_studio"
+      ]
+    }
+  }
+}
