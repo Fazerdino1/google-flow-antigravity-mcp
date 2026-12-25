@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "google-flow": {
+      "command": "node",
+      "args": [
+        "./dist/server/index.js",
+        "--data-dir=~/.roo/google-flow-mcp"
+      ],
+      "disabled": false,
+      "alwaysAllow": [
+        "flow_status",
+        "flow_model_quotas",
+        "flow_list_rules",
+        "flow_audit_pack",
+        "open_studio"
+      ]
+    }
+  }
+}
