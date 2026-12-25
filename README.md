@@ -194,7 +194,7 @@ L'interface complète (6 onglets, modales, quotas, toasts et rapport e-mail) est
 
 ---
 
-## Autres plateformes (branches dédiées)
+## Autres plateformes (13 branches dédiées)
 
 | Plateforme | Branche | Inclus |
 | :--- | :--- | :--- |
@@ -202,6 +202,15 @@ L'interface complète (6 onglets, modales, quotas, toasts et rapport e-mail) est
 | **OpenAI Codex (CLI & App)** | [`codex`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/codex) | `.codex/config.toml`, `.agents/skills/` (36), `.codex/agents/` (16), `AGENTS.md`, `install:codex`, Web Studio 40 langues |
 | **Claude Code (CLI & Desktop)** | [`claude-code`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/claude-code) | `.claude-plugin/`, `.mcp.json`, `claude_desktop_config.example.json`, `CLAUDE.md`, `install:all`, Web Studio 40 langues |
 | **OpenCode** | [`opencode`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/opencode) | `opencode.json`, `.opencode/agents/` (16), `.opencode/commands/` (29), `.opencode/skills/` (36), `install:opencode`, Web Studio 40 langues |
+| **Cursor IDE** | [`cursor`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/cursor) | `.cursor/mcp.json`, `.cursor/rules/google-flow.mdc`, `.cursor/skills/`, `.cursor/agents/`, `install:cursor`, Web Studio 40 langues |
+| **VS Code + GitHub Copilot** | [`vscode-copilot`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/vscode-copilot) | `.vscode/mcp.json`, `.github/copilot-instructions.md`, 29 `.github/prompts/*.prompt.md`, `install:vscode`, Web Studio 40 langues |
+| **Windsurf (Codeium)** | [`windsurf`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/windsurf) | `mcp_config.example.json`, `.windsurf/rules/`, `.windsurf/workflows/`, `install:windsurf`, Web Studio 40 langues |
+| **Cline & Roo Code** | [`cline-roo`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/cline-roo) | `.roo/mcp.json`, `.roomodes` (16 Custom Modes), `.clinerules/`, `.roo/rules/`, `install:cline-roo`, Web Studio 40 langues |
+| **Zed Editor** | [`zed`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/zed) | `.zed/settings.json` (`context_servers`), `AGENTS.md`, `install:zed`, Web Studio 40 langues |
+| **Kiro (AWS)** | [`kiro`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/kiro) | `.kiro/settings/mcp.json`, `.kiro/steering/google-flow.md`, `install:kiro`, Web Studio 40 langues |
+| **Continue.dev (VS Code & JetBrains)** | [`continue`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/continue) | `.continue/mcpServers/google-flow.yaml`, `.continue/rules/`, `install:continue`, Web Studio 40 langues |
+| **LM Studio / AnythingLLM / Cherry Studio** | [`lmstudio-desktop`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/lmstudio-desktop) | `lmstudio.mcp.json`, `anythingllm_mcp_servers.json`, `cherry-studio.mcp.json`, `install:lmstudio`, Web Studio 40 langues |
+| **Goose (Block)** | [`goose`](https://github.com/Fazerdino1/google-flow-antigravity-mcp/tree/goose) | `goose-config.example.yaml`, `.goosehints`, `.goose/skills/`, `install:goose`, Web Studio 40 langues |
 
 ---
 
