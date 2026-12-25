@@ -33,6 +33,7 @@
         <button class="tab" data-tab="presets" role="tab" aria-selected="false">Presets</button>
         <button class="tab" data-tab="rules" role="tab" aria-selected="false">Règles</button>
         <button class="tab" data-tab="settings" role="tab" aria-selected="false">Compte</button>
+        <button class="tab" data-tab="terms" role="tab" aria-selected="false">Conditions</button>
       </nav>
 
       <main class="content">
@@ -303,6 +304,73 @@
                 <input id="set-proxy" type="text" placeholder="http://127.0.0.1:7890" />
               </label>
               <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="tab-terms" class="panel">
+          <div class="card">
+            <div class="terms-head">
+              <h3 style="margin:0">Conditions d'utilisation</h3>
+              <span class="terms-badge">Licence MIT · v2.6.0</span>
+            </div>
+            <p class="small muted" style="margin:6px 0 10px">
+              <strong>Google Flow MCP</strong> est un plugin open source indépendant (<code>© 2026 Fazerdino1</code>). Il n'est ni affilié, ni approuvé, ni sponsorisé par Google LLC.
+            </p>
+            <ul class="terms-list">
+              <li>
+                <strong>Usage légitime & CGU Google</strong> — Utilisez uniquement vos propres comptes Google et respectez les conditions d'utilisation de Google Flow (<code>flow.google.com</code>). Ce plugin ne tente jamais de contourner une authentification, une validation 2FA ou un CAPTCHA.
+              </li>
+              <li>
+                <strong>Confidentialité locale</strong> — Vos profils Chrome isolés, projets, presets, règles et images générées restent stockés localement sur votre machine (<code>plugin_data/google-flow-antigravity-mcp/</code>). Aucune télémétrie ni donnée personnelle n'est transmise à des tiers.
+              </li>
+              <li>
+                <strong>Contenu généré & quotas</strong> — Vous êtes seul responsable des prompts soumis, des crédits consommés et de l'utilisation légale des images produites (droits d'auteur, marques, conformité locale).
+              </li>
+              <li>
+                <strong>Garantie « tel quel »</strong> — Google pouvant faire évoluer l'interface ou les limites de Flow à tout moment, le logiciel est fourni sans garantie d'ininterruption ni de résultat spécifique (voir fichier <code>LICENSE</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Support & Rapport (Bug, Sécurité, Suggestion)</h3>
+            <p class="small muted" style="margin:0 0 10px">
+              Un bug, une erreur de sélecteur Flow, une faille de sécurité ou une idée d'amélioration ? Contactez directement le mainteneur par e-mail :
+            </p>
+            <div class="support-email-box">
+              <code id="support-email-value" class="support-email-text">fazerdinotheck@outlook.fr</code>
+              <div class="btn-row" style="margin-top:0">
+                <button id="btn-copy-support-email" type="button" class="btn">Copier l'e-mail</button>
+                <a id="link-support-mailto" class="btn btn-primary" href="mailto:fazerdinotheck@outlook.fr?subject=Rapport%20Google%20Flow%20MCP%20v2.6.0">Ouvrir la messagerie</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Préparer un rapport rapide</h3>
+            <form id="report-form" class="form">
+              <label>
+                <span>Type de rapport</span>
+                <select id="report-type" aria-label="Type de rapport">
+                  <option value="Bug / Erreur">Bug / Erreur technique</option>
+                  <option value="Sécurité">Signalement de sécurité</option>
+                  <option value="Amélioration">Suggestion / Amélioration</option>
+                  <option value="Support">Question / Installation</option>
+                </select>
+              </label>
+              <label>
+                <span>Description</span>
+                <textarea id="report-message" rows="3" placeholder="Décrivez le problème ou votre idée (étapes pour reproduire, message d'erreur, résultat attendu)..." required></textarea>
+              </label>
+              <label class="checkbox-row">
+                <input id="report-include-diag" type="checkbox" checked />
+                <span>Inclure les infos diagnostic (version & statut général, sans e-mail ni secret)</span>
+              </label>
+              <div class="btn-row" style="margin-top:0">
+                <button type="submit" class="btn btn-primary">Envoyer par e-mail</button>
+                <button id="btn-copy-report" type="button" class="btn">Copier le rapport</button>
+              </div>
             </form>
           </div>
         </section>

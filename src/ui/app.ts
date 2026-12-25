@@ -1708,6 +1708,7 @@ window.addEventListener("keydown", (ev) => {
   else if (ev.key === "3") switchTab("presets");
   else if (ev.key === "4") switchTab("rules");
   else if (ev.key === "5") switchTab("settings");
+  else if (ev.key === "6") switchTab("terms");
   else if (ev.key.toLowerCase() === "r") void refreshState();
 });
 
@@ -1810,6 +1811,73 @@ $("add-account-form").addEventListener("submit", async (ev) => {
     showToast("Nouveau compte créé ! Connectez-vous dans la fenêtre Chrome.", "success");
     await refreshState();
   }
+});
+
+// --- Terms & Report tab ---
+const SUPPORT_EMAIL = "fazerdinotheck@outlook.fr";
+
+function buildSupportReport(): { subject: string; body: string; mailtoUrl: string } {
+  const type = ($("report-type") as HTMLSelectElement).value || "Bug / Erreur";
+  const message = ($("report-message") as HTMLTextAreaElement).value.trim();
+  const includeDiag = ($("report-include-diag") as HTMLInputElement).checked;
+  const subject = `[Google Flow MCP v2.6.0] ${type}`;
+  const lines = [
+    "Bonjour,",
+    "",
+    `Type de rapport : ${type}`,
+    "",
+    message || "(Décrivez votre problème ou suggestion ici)",
+  ];
+  if (includeDiag) {
+    const nb3 = currentModelQuotas?.models?.find((m) => m.model === "Nano Banana 3");
+    lines.push(
+      "",
+      "--- Diagnostic (sans e-mail ni secret) ---",
+      "Version : 2.6.0",
+      `Statut session : ${currentState?.account?.status ?? "inconnu"}`,
+      `Nombre de comptes : ${currentState?.accounts?.length ?? 1}`,
+      `Nombre de tâches en mémoire : ${currentState?.jobs?.length ?? 0}`,
+      `Règles actives : ${(currentState?.rules || []).filter((r) => r.enabled).length}`,
+      `Statut NB3 : ${nb3?.status ?? "inconnu"} (${nb3?.imagesToday ?? 0} img aujourd'hui)`
+    );
+  }
+  const body = lines.join("\n");
+  const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return { subject, body, mailtoUrl };
+}
+
+$("btn-copy-support-email").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(SUPPORT_EMAIL);
+    showToast(`E-mail copié : ${SUPPORT_EMAIL}`, "success");
+  } catch {
+    showToast(SUPPORT_EMAIL, "info");
+  }
+});
+
+$("btn-copy-report").addEventListener("click", async () => {
+  const { subject, body } = buildSupportReport();
+  const fullText = `À : ${SUPPORT_EMAIL}\nObjet : ${subject}\n\n${body}`;
+  try {
+    await navigator.clipboard.writeText(fullText);
+    showToast("Rapport copié dans le presse-papiers !", "success");
+  } catch {
+    showToast("Copie impossible dans ce contexte.", "error");
+  }
+});
+
+$("report-form").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const message = ($("report-message") as HTMLTextAreaElement).value.trim();
+  if (!message) {
+    showToast("Décrivez d'abord votre rapport.", "error");
+    return;
+  }
+  const { mailtoUrl } = buildSupportReport();
+  const link = $("link-support-mailto") as HTMLAnchorElement;
+  link.href = mailtoUrl;
+  window.open(mailtoUrl, "_blank", "noopener,noreferrer");
+  showToast("Ouverture du client e-mail avec votre rapport.", "success");
 });
 
 // Connect to host

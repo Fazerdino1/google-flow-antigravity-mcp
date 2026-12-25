@@ -814,3 +814,58 @@ textarea:focus-visible {
   .tab, .btn, .badge-btn, .job-card, .rule-card, .account-item, .job-image-item img { transition: none; }
   .progress-fill.running { animation: none; }
 }
+
+/* --- Terms & Report Tab --- */
+.terms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.terms-badge {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+  white-space: nowrap;
+}
+.terms-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+.terms-list code {
+  font-size: 10.5px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+}
+.support-email-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--agy-radius-sm);
+  background: rgba(9, 11, 15, 0.8);
+  border: 1px solid var(--agy-border-strong);
+}
+.support-email-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--agy-cyan);
+  user-select: all;
+  word-break: break-all;
+}
+a.btn {
+  text-decoration: none;
+}
