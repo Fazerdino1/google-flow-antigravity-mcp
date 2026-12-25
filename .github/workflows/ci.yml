@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [antigravity]
   pull_request:
-    branches: [main]
+    branches: [antigravity]
 
 jobs:
   build-and-test:
