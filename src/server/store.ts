@@ -163,15 +163,15 @@ export function createBuiltinStarterPresets(now = new Date().toISOString()): Flo
   return [
     {
       id: "arcane_spiderverse",
-      name: "Arcane / Spider-Verse",
-      description: "Animation 3D picturale avec touches peintes à la main, néons et grain comics.",
+      name: "Peinture 3D Stylisée / Comics",
+      description: "Animation 3D picturale avec coups de pinceau visibles, néons et trame demi-teinte.",
       model: "Nano Banana 3",
       aspectRatio: "16:9",
       resolution: "2k",
       thinkingLevel: "high",
       count: 1,
       styleSuffix:
-        "stylized 3D animated feature film frame fusing Arcane hand-painted brushwork and Spider-Verse chromatic energy, expressive contour highlights, subtle halftone grain, dramatic volumetric rim lighting, rich warm-cool contrast",
+        "stylized 3D animated feature film frame with visible hand-painted oil brushwork on sculpted surfaces, subtle halftone dot texture in shadows, slight chromatic aberration on highlights, expressive sculpted edge rim highlights, dramatic volumetric rim lighting, rich warm-cool color contrast",
       createdAt: now,
       updatedAt: now,
     },
@@ -1097,7 +1097,7 @@ export class FlowStore {
       count: input.count,
       referenceImagePaths: [...input.referenceImagePaths],
       projectId: input.projectId,
-      outputDir: input.outputDir ? path.resolve(input.outputDir) : undefined,
+      outputDir: input.outputDir ? this.validateOutputDir(input.outputDir) : undefined,
       maxCredits: input.maxCredits,
       status: "queued",
       progress: 0,
@@ -1110,10 +1110,58 @@ export class FlowStore {
     };
     this.state.jobs.unshift(job);
     if (this.state.jobs.length > MAX_JOBS) {
-      this.state.jobs.length = MAX_JOBS;
+      // Preserve favorites; evict oldest non-favorite jobs and purge their outputs/job_* folder
+      const kept: FlowJob[] = [];
+      const evicted: FlowJob[] = [];
+      for (const j of this.state.jobs) {
+        if (kept.length < MAX_JOBS || j.favorite) {
+          kept.push(j);
+        } else {
+          evicted.push(j);
+        }
+      }
+      this.state.jobs = kept;
+      for (const oldJob of evicted) {
+        const jobDir = path.join(this.outputsDir, oldJob.id);
+        if (this.isPathInsideOutputs(jobDir) && fs.existsSync(jobDir)) {
+          try {
+            fs.rmSync(jobDir, { recursive: true, force: true });
+          } catch {
+            // ignore cleanup errors on locked files
+          }
+        }
+      }
     }
     this.save();
     return structuredClone(job);
+  }
+
+  validateOutputDir(rawDir: string): string {
+    const resolved = path.resolve(rawDir);
+    const home = os.homedir();
+    const envAllowed = (process.env.GOOGLE_FLOW_ALLOWED_DIRS || "")
+      .split(path.delimiter)
+      .map((d) => d.trim())
+      .filter(Boolean)
+      .map((d) => path.resolve(d));
+    const allowedRoots = [
+      path.resolve(this.dataDir),
+      path.resolve(process.cwd()),
+      path.resolve(os.tmpdir()),
+      path.resolve(home, "Downloads"),
+      path.resolve(home, "Téléchargements"),
+      ...envAllowed,
+    ];
+    const isAllowed = allowedRoots.some(
+      (root) => resolved === root || resolved.startsWith(root + path.sep)
+    );
+    if (!isAllowed) {
+      throw new FlowError(
+        "INVALID_INPUT",
+        `outputDir refusé hors périmètre autorisé : ${resolved}. Utilisez le dossier plugin_data, le workspace courant, Téléchargements/Downloads ou configurez GOOGLE_FLOW_ALLOWED_DIRS.`
+      );
+    }
+    return resolved;
   }
 
   updateJob(jobId: string, patch: Partial<FlowJob>): FlowJob | undefined {
