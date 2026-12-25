@@ -1,0 +1,12 @@
+# Configuration MCP locale pour OpenAI Codex (CLI & App)
+# Copiez ce bloc dans ~/.codex/config.toml (ou exécutez `npm run install:codex`)
+# en remplaçant /CHEMIN/ABSOLU/VERS/google-flow-codex-mcp par le chemin réel du dépôt.
+
+[mcp_servers.google-flow]
+command = "node"
+args = [
+  "/CHEMIN/ABSOLU/VERS/google-flow-codex-mcp/dist/server/index.js",
+  "--data-dir=~/.codex/google-flow-mcp"
+]
+startup_timeout_sec = 30
+tool_timeout_sec = 300
