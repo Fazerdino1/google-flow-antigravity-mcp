@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "google-flow": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/dist/server/index.js",
+        "--data-dir=~/.vscode/google-flow-mcp"
+      ]
+    }
+  }
+}
